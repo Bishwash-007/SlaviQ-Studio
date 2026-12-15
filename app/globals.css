@@ -1,26 +1,130 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: #0a0a0b;
+  --color-ink-2: #121214;
+  --color-ink-3: #1b1b1e;
+  --color-line: #2a2a2e;
+  --color-bone: #ece8e1;
+  --color-mute: #8d8a85;
+  /* --color-signal: #c8ff3d; */
+  --color-signal: #FE0000;
+
+  --font-display: var(--font-clash);
+  --font-sans: var(--font-satoshi);
+
+  /* Fluid type scale */
+  --text-mega: clamp(4.5rem, 17vw, 19rem);
+  --text-giant: clamp(3.25rem, 10vw, 11rem);
+  --text-huge: clamp(2.6rem, 6.4vw, 7rem);
+  --text-big: clamp(2rem, 4vw, 4.25rem);
+  --text-lead: clamp(1.25rem, 1.9vw, 1.875rem);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: dark;
+  --gutter: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+html {
+  background: var(--color-ink);
+  color: var(--color-bone);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-satoshi), system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--color-signal);
+  color: var(--color-ink);
+}
+
+/* Native scroll is used when ScrollSmoother is off (touch, reduced motion). */
+html:not(.has-smoother) {
+  scroll-behavior: auto;
+}
+
+@utility px-gutter {
+  padding-inline: var(--gutter);
+}
+
+@utility eyebrow {
+  font-family: var(--font-satoshi), system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+@utility display {
+  font-family: var(--font-clash), system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 0.9;
+}
+
+/* Lines produced by SplitText are masked so text rises out of a slot. */
+.split-line {
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+/* Hide animated-in content until GSAP takes over, only when JS is present. */
+html.js [data-reveal] {
+  visibility: hidden;
+}
+html.js.reduced [data-reveal] {
+  visibility: visible;
+}
+
+/* Film grain gives the flat black some tooth. */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Preloader is skipped for the rest of the session once seen. */
+html.preloaded [data-preloader] {
+  display: none;
+}
+
+@media (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor a,
+  html.has-cursor button {
+    cursor: none;
+  }
+}
+
+input,
+textarea,
+select {
+  font-size: max(16px, 1em);
+}
+html.reduced [data-preloader] {
+  display: none;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.field-error {
+  animation: rise-in 0.4s var(--ease-out-expo);
+}
+@media (prefers-reduced-motion: reduce) {
+  .field-error {
+    animation: none;
+  }
 }

@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  // Allow viewing the dev server through an ngrok tunnel (free-plan subdomains change on each restart).
+  allowedDevOrigins: ["*.ngrok-free.app"],
   experimental: {
     agentFeedback: true,
   },

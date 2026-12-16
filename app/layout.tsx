@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { site } from "@/content/site";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
-import { TransitionProvider } from "@/components/motion/Transition";
+import { RouteChange } from "@/components/motion/RouteChange";
 import { Preloader } from "@/components/motion/Preloader";
 import { Cursor } from "@/components/motion/Cursor";
 import { Nav } from "@/components/layout/Nav";
@@ -76,15 +76,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <TransitionProvider>
-          <Nav />
-          <SmoothScroll>
-            <main id="main">{children}</main>
-            <Footer />
-          </SmoothScroll>
-          <Cursor />
-          <Preloader />
-        </TransitionProvider>
+        <RouteChange />
+        <Nav />
+        <SmoothScroll>
+          <main id="main">{children}</main>
+          <Footer />
+        </SmoothScroll>
+        <Cursor />
+        <Preloader />
         <div className="grain" aria-hidden="true" />
       </body>
     </html>

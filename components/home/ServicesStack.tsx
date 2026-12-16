@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { gsap, useGSAP, ScrollTrigger, MOTION_QUERIES } from "@/lib/gsap";
 import { services } from "@/content/services";
 import { SplitReveal } from "@/components/motion/SplitReveal";
-import { TransitionLink } from "@/components/motion/Transition";
+import Link from "next/link";
 
 /** Service cards that pin and stack; each one settles back as the next arrives. */
 export function ServicesStack() {
@@ -84,12 +84,12 @@ export function ServicesStack() {
                     ))}
                   </ul>
                 </div>
-                <TransitionLink
+                <Link
                   href={`/services#${s.slug}`}
                   className="eyebrow w-fit underline decoration-line underline-offset-8 hover:decoration-signal"
                 >
                   More on {s.title.toLowerCase()}
-                </TransitionLink>
+                </Link>
               </div>
               <div className="svc-shade pointer-events-none absolute inset-0 bg-ink opacity-0" />
             </div>

@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { openIntroGate } from "@/lib/intro";
-import { QTail } from "@/components/ui/QTail";
+import { QTail, Wordmark } from "@/components/ui/QTail";
 
 /**
  * First-visit preloader: a loading percentage while the Q tail draws, then the
@@ -52,7 +52,9 @@ export function Preloader() {
       <div className="pl-half-bottom absolute inset-x-0 bottom-0 h-1/2 bg-ink-2" />
       <div className="relative flex h-full flex-col justify-between px-gutter py-6">
         <div className="flex justify-between overflow-hidden">
-          <span className="pl-meta eyebrow block">SlaviQ Studio</span>
+          <span className="pl-meta block">
+            <Wordmark className="h-4 w-auto md:h-5" />
+          </span>
           <span className="pl-meta eyebrow block">Growth agency</span>
         </div>
         <QTail strokeWidth={8} className="mx-auto w-[min(70vw,560px)] text-signal" />

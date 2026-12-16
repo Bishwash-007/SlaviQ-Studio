@@ -12,7 +12,6 @@ export default function WorkPage() {
   return (
     <>
       <PageHeader
-        label={`Work — ${projects.length} case studies`}
         title="Proof, not promises."
         intro="A selection of businesses we've helped get bigger. Every one of them started with a brief that said 'we know we're better than this'."
       />

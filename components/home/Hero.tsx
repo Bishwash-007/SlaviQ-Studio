@@ -5,8 +5,7 @@ import { gsap, useGSAP, MOTION_QUERIES } from "@/lib/gsap";
 import { onIntroGateOpen } from "@/lib/intro";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { Reveal } from "@/components/motion/Reveal";
-import { Magnetic } from "@/components/motion/Magnetic";
-import { TransitionLink } from "@/components/motion/Transition";
+import Link from "next/link";
 import { QTail } from "@/components/ui/QTail";
 
 const LINES = ["We grow brands", "that refuse", "to stay small."];
@@ -82,21 +81,16 @@ export function Hero() {
           </p>
         </Reveal>
         <Reveal intro delay={0.65} className="flex items-center gap-6 md:col-span-7 md:justify-end">
-          <Magnetic>
-            <TransitionLink
-              href="/contact"
-              data-cursor="Hello"
-              className="group inline-flex items-center gap-3 rounded-full bg-signal px-7 py-4 font-medium text-ink"
-            >
-              Start a project
-              <span aria-hidden="true" className="transition-transform duration-500 ease-out-expo group-hover:translate-x-1">
-                →
-              </span>
-            </TransitionLink>
-          </Magnetic>
-          <TransitionLink href="/work" className="eyebrow underline decoration-line underline-offset-8 hover:decoration-bone">
+          <Link
+            href="/work"
+            data-cursor="View"
+            className="group inline-flex items-center gap-3 text-lead underline decoration-line underline-offset-8 transition-colors hover:decoration-signal"
+          >
             See the work
-          </TransitionLink>
+            <span aria-hidden="true" className="transition-transform duration-500 ease-out-expo group-hover:translate-x-1">
+              →
+            </span>
+          </Link>
         </Reveal>
       </div>
     </section>

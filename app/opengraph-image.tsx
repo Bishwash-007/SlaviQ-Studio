@@ -9,6 +9,8 @@ export const contentType = "image/png";
 
 export default async function OpengraphImage() {
   const clash = await readFile(join(process.cwd(), "public/og/ClashDisplay-Semibold.ttf"));
+  const logoPng = await readFile(join(process.cwd(), "public/brand/slaviq-logo.png"));
+  const logo = `data:image/png;base64,${logoPng.toString("base64")}`;
   return new ImageResponse(
     (
       <div
@@ -24,14 +26,11 @@ export default async function OpengraphImage() {
           fontFamily: "Clash",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", fontSize: 40 }}>
-          SlaviQ
-          <div style={{ width: 14, height: 14, borderRadius: 99, background: "#c8ff3d", marginLeft: 6, marginTop: 14 }} />
-        </div>
+        <img src={logo} width={316} height={75} alt="" />
         <div style={{ display: "flex", flexDirection: "column", fontSize: 104, lineHeight: 0.95, letterSpacing: -4 }}>
           <span>We grow brands that</span>
           <span>
-            refuse to stay&nbsp;<span style={{ color: "#c8ff3d" }}>small.</span>
+            refuse to stay&nbsp;<span style={{ color: "#fe0000" }}>small.</span>
           </span>
         </div>
       </div>

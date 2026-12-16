@@ -25,7 +25,6 @@ export default function AboutPage() {
   return (
     <>
       <PageHeader
-        label="About"
         title="Small studio. Big appetite."
         intro="SlaviQ is an independent growth agency. We started because we were tired of beautiful brands that didn't sell and marketing that didn't look like anything. So we do both, properly."
       />

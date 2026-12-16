@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { SVGProps } from "react";
 
 /** The tail of the Q in "SlaviQ": the brand's one recurring stroke. */
@@ -19,12 +20,30 @@ export function QTail({
   );
 }
 
-/** Wordmark: type set in the display face, with the Q's tail exaggerated. */
-export function Wordmark({ className = "" }: { className?: string }) {
+/** The SlaviQ wordmark (from docs/Unknown.jpg, keyed to transparent PNG). */
+/** Size it with a height class plus w-auto, e.g. "h-6 w-auto". */
+export function Wordmark({ className = "h-6 w-auto" }: { className?: string }) {
   return (
-    <span className={`display inline-flex items-baseline ${className}`} aria-label="SlaviQ Studio">
-      <span aria-hidden="true">SlaviQ</span>
-      <span aria-hidden="true" className="ml-[0.06em] inline-block h-[0.32em] w-[0.32em] rounded-full bg-signal" />
-    </span>
+    <Image
+      src="/brand/slaviq-wordmark.png"
+      alt="SlaviQ Studio"
+      width={1265}
+      height={209}
+      priority
+      className={className}
+    />
+  );
+}
+
+/** Full lockup: SLAVIQ with the STUDIO line underneath. */
+export function Logo({ className = "h-16 w-auto" }: { className?: string }) {
+  return (
+    <Image
+      src="/brand/slaviq-logo.png"
+      alt="SlaviQ Studio"
+      width={1265}
+      height={300}
+      className={className}
+    />
   );
 }

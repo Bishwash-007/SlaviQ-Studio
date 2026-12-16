@@ -22,20 +22,21 @@ Next.js here is newer than most training data. Before writing Next.js code, read
 
 ## Design rules (from the owner)
 
-- Dark site: ink `#0a0a0b`, bone text, single accent `signal` = lime `#c8ff3d`. Tokens live in `app/globals.css` `@theme inline`; use `text-signal`/`bg-signal`, never hard-coded colours.
+- Dark site: ink `#0a0a0b`, bone text, single accent colour token `signal` (value set in `app/globals.css`). Tokens live in `app/globals.css` `@theme inline`; use `text-signal`/`bg-signal`, never hard-coded colours.
 - **No section numbering** (no `01`, `(02) —`, `Step 03` labels) and **no monospace fonts**. Small labels use the `eyebrow` utility (Satoshi).
 - Type: Clash Display for headings (`display` utility + `text-mega/giant/huge/big` fluid sizes), Satoshi for body. Both self-hosted in `app/fonts/` via `next/font/local`.
-- Recurring brand motif is the Q tail stroke (`components/ui/QTail.tsx`, `Q_TAIL_PATH`), drawn with DrawSVG in the preloader, page transition, hero and Process section.
+- Logo: `public/brand/slaviq-wordmark.png` (navbar, preloader) and `public/brand/slaviq-logo.png` (footer, OG image), keyed from `docs/Unknown.jpg`; rendered via `Wordmark`/`Logo` in `components/ui/QTail.tsx`. Favicons `app/icon.png`/`app/apple-icon.png` are the logo's Q.
+- Recurring brand motif is the Q tail stroke (`components/ui/QTail.tsx`, `Q_TAIL_PATH`), drawn with DrawSVG in the preloader, hero and Process section.
 
 ## Architecture
 
 - **Content** is typed data in `content/` (`site.ts`, `services.ts`, `work.ts`); pages are static. Case-study images in `public/work/` and `public/about/` are stand-ins to replace.
 - **GSAP**: always import from `@/lib/gsap` (registers plugins once, defines `slaviq.out`/`slaviq.inOut` eases and `MOTION_QUERIES`). Every animation goes through `useGSAP` with a `scope`, inside a `gsap.matchMedia()` branch so `prefers-reduced-motion` gets no motion.
 - **ScrollSmoother** (`components/motion/SmoothScroll.tsx`) wraps `<main>` + footer in the root layout, desktop/fine-pointer only. Consequences:
-  - Fixed UI (Nav, Cursor, Preloader, transition curtain) must render *outside* it.
+  - Fixed UI (Nav, Cursor, Preloader) must render *outside* it.
   - CSS `position: sticky` does not work inside it — pin with ScrollTrigger (see `ServicesStack`, `Process`, `Timeline`).
-- **Intro gate** (`lib/intro.ts`): entrance animations (`SplitReveal`/`Reveal` with `intro`) wait until the preloader or page-transition curtain has lifted.
-- **Page transitions** (`components/motion/Transition.tsx`): use `TransitionLink` instead of `next/link` for internal links. It plays the lime curtain, then `router.push`; the provider lifts it when `usePathname` changes. Hidden routes kept alive by Cache Components' `<Activity>` clean up their effects, so returning to a page replays its entrance.
+- **Intro gate** (`lib/intro.ts`): entrance animations (`SplitReveal`/`Reveal` with `intro`) wait until the first-visit preloader has lifted; after that they play on mount.
+- **No page-transition animation** (removed at the owner's request); internal links are plain `next/link`. `components/motion/RouteChange.tsx` jumps ScrollSmoother to the top on link navigations (back/forward keep their position) and refreshes ScrollTrigger. Hidden routes kept alive by Cache Components' `<Activity>` clean up their effects, so returning to a page replays its entrance.
 - **Pre-paint flags**: an inline script in `app/layout.tsx` sets `html.js`, `html.reduced`, `html.preloaded` (preloader shown once per session). `[data-reveal]` content is hidden under `html.js` until GSAP shows it.
 - **Dynamic routes**: read `params` inside a `<Suspense>` child (see `app/work/[slug]/page.tsx`) so links share one prefetched App Shell.
 

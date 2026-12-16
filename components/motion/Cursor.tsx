@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { gsap, useGSAP, MOTION_QUERIES } from "@/lib/gsap";
 
 /**
@@ -11,6 +12,13 @@ export function Cursor() {
   const dot = useRef<HTMLDivElement>(null);
   const bubble = useRef<HTMLDivElement>(null);
   const text = useRef<HTMLSpanElement>(null);
+  const resetRef = useRef<() => void>(() => {});
+  const pathname = usePathname();
+
+  // The hovered link is gone after a navigation, so drop the label bubble.
+  useEffect(() => {
+    resetRef.current();
+  }, [pathname]);
 
   useGSAP(() => {
     const mm = gsap.matchMedia();
@@ -43,6 +51,10 @@ export function Cursor() {
           gsap.to(bubble.current, { scale: 0.3, autoAlpha: 0, duration: 0.3, overwrite: "auto" });
         }
       };
+      resetRef.current = () => {
+        active = null;
+        gsap.to(bubble.current, { scale: 0.3, autoAlpha: 0, duration: 0.3, overwrite: "auto" });
+      };
       const onLeave = () => gsap.to([dot.current, bubble.current], { autoAlpha: 0, duration: 0.2 });
 
       window.addEventListener("pointermove", onMove);
@@ -51,6 +63,7 @@ export function Cursor() {
         window.removeEventListener("pointermove", onMove);
         document.removeEventListener("pointerleave", onLeave);
         html.classList.remove("has-cursor");
+        resetRef.current = () => {};
       };
     });
     return () => mm.revert();

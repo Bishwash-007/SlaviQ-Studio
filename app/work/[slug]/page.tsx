@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { getProject, projects } from "@/content/work";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { Reveal } from "@/components/motion/Reveal";
-import { TransitionLink } from "@/components/motion/Transition";
+import Link from "next/link";
 import { Parallax } from "@/components/motion/Parallax";
 
 export function generateStaticParams() {
@@ -85,7 +85,7 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
         </Reveal>
       </section>
 
-      <TransitionLink
+      <Link
         href={`/work/${next.slug}`}
         data-cursor="Next"
         className="group relative block overflow-hidden border-t border-line px-gutter py-[16vh]"
@@ -95,7 +95,7 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
           {next.client}
         </SplitReveal>
         <p className="mt-6 max-w-lg text-bone/70">{next.summary}</p>
-      </TransitionLink>
+      </Link>
     </article>
   );
 }

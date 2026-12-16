@@ -5,7 +5,7 @@ import { useRef } from "react";
 import { gsap, useGSAP, MOTION_QUERIES } from "@/lib/gsap";
 import { projects } from "@/content/work";
 import { SplitReveal } from "@/components/motion/SplitReveal";
-import { TransitionLink } from "@/components/motion/Transition";
+import Link from "next/link";
 
 /**
  * An index of projects. On desktop a preview image trails the cursor and
@@ -80,7 +80,7 @@ export function SelectedWork({ limit = 5 }: { limit?: number }) {
       <ul className="wk-list border-t border-line">
         {list.map((p) => (
           <li key={p.slug} className="wk-row border-b border-line">
-            <TransitionLink
+            <Link
               href={`/work/${p.slug}`}
               data-cursor="View"
               className="grid items-center gap-4 py-7 md:grid-cols-12 md:py-9"
@@ -93,18 +93,18 @@ export function SelectedWork({ limit = 5 }: { limit?: number }) {
               <span className="eyebrow text-mute md:col-span-2 md:text-right">
                 {p.services.join(" / ")} · {p.year}
               </span>
-            </TransitionLink>
+            </Link>
           </li>
         ))}
       </ul>
 
       <div className="mt-12 flex justify-center">
-        <TransitionLink
+        <Link
           href="/work"
           className="rounded-full border border-line px-7 py-4 transition-colors duration-300 hover:border-bone hover:bg-bone hover:text-ink"
         >
           All case studies ({projects.length})
-        </TransitionLink>
+        </Link>
       </div>
 
       <div

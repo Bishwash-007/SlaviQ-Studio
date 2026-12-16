@@ -4,8 +4,9 @@ import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { gsap, useGSAP, ScrollTrigger } from "@/lib/gsap";
 import { site } from "@/content/site";
-import { TransitionLink } from "@/components/motion/Transition";
+import Link from "next/link";
 import { Wordmark } from "@/components/ui/QTail";
+import { Magnetic } from "@/components/motion/Magnetic";
 
 export function Nav() {
   const bar = useRef<HTMLElement>(null);
@@ -51,16 +52,16 @@ export function Nav() {
     <>
       <header
         ref={bar}
-        className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-gutter py-5 text-bone mix-blend-difference"
+        className="fixed inset-x-0 top-0 z-50 flex items-center justify-between bg-gradient-to-b from-ink/80 to-transparent px-gutter py-5 text-bone md:grid md:grid-cols-[1fr_auto_1fr]"
       >
-        <TransitionLink href="/" className="text-2xl" aria-label="SlaviQ Studio, home">
-          <Wordmark />
-        </TransitionLink>
-        <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
+        <Link href="/" className="justify-self-start" aria-label="SlaviQ Studio, home">
+          <Wordmark className="h-5 w-auto md:h-6" />
+        </Link>
+        <nav aria-label="Main" className="hidden items-center gap-10 justify-self-center md:flex">
           {site.nav.map((item) => {
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
-              <TransitionLink
+              <Link
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
@@ -72,10 +73,24 @@ export function Nav() {
                     active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                   }`}
                 />
-              </TransitionLink>
+              </Link>
             );
           })}
         </nav>
+        <div className="hidden justify-self-end md:block">
+          <Magnetic strength={0.25}>
+            <Link
+              href="/contact"
+              data-cursor="Hello"
+              className="group inline-flex items-center gap-2.5 rounded-full bg-signal px-5 py-2.5 text-sm font-medium text-ink"
+            >
+              Start a project
+              <span aria-hidden="true" className="transition-transform duration-500 ease-out-expo group-hover:translate-x-1">
+                →
+              </span>
+            </Link>
+          </Magnetic>
+        </div>
         <button
           type="button"
           className="eyebrow md:hidden"
@@ -95,13 +110,20 @@ export function Nav() {
         <nav aria-label="Mobile" className="flex flex-col gap-2">
           {site.nav.map((item) => (
             <div key={item.href} className="overflow-hidden">
-              <TransitionLink href={item.href} onClick={() => setOpen(false)} className="menu-item display block text-[17vw]">
+              <Link href={item.href} onClick={() => setOpen(false)} className="menu-item display block text-[17vw]">
                 {item.label}
-              </TransitionLink>
+              </Link>
             </div>
           ))}
         </nav>
-        <a href={`mailto:${site.email}`} className="eyebrow mt-10 text-mute">
+        <Link
+          href="/contact"
+          onClick={() => setOpen(false)}
+          className="mt-10 inline-flex w-fit items-center gap-3 rounded-full bg-signal px-7 py-4 font-medium text-ink"
+        >
+          Start a project <span aria-hidden="true">→</span>
+        </Link>
+        <a href={`mailto:${site.email}`} className="eyebrow mt-8 text-mute">
           {site.email}
         </a>
       </div>

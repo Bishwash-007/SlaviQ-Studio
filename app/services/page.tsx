@@ -14,7 +14,6 @@ export default function ServicesPage() {
   return (
     <>
       <PageHeader
-        label="Services"
         title="Everything it takes to grow."
         intro="Most agencies do one part and hand you to the next. We keep strategy, brand, marketing and digital under one roof, so nothing gets lost between them."
       />

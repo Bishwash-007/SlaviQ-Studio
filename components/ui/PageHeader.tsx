@@ -2,13 +2,10 @@ import type { ReactNode } from "react";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { Reveal } from "@/components/motion/Reveal";
 
-/** Opening block shared by inner pages: label, giant title, short intro. */
-export function PageHeader({ label, title, intro }: { label: string; title: string; intro?: ReactNode }) {
+/** Opening block shared by inner pages: giant title and a short intro. */
+export function PageHeader({ title, intro }: { title: string; intro?: ReactNode }) {
   return (
     <header className="px-gutter pb-[10vh] pt-[22vh]">
-      <Reveal intro y={12}>
-        <p className="eyebrow mb-8 text-mute">{label}</p>
-      </Reveal>
       <SplitReveal as="h1" intro className="display max-w-[14ch] text-giant">
         {title}
       </SplitReveal>

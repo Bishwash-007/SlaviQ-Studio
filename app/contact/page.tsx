@@ -13,9 +13,6 @@ export default function ContactPage() {
   return (
     <section className="grid gap-16 px-gutter pb-[14vh] pt-[22vh] lg:grid-cols-12">
       <div className="lg:col-span-5">
-        <Reveal intro y={12}>
-          <p className="eyebrow mb-8 text-mute">Contact</p>
-        </Reveal>
         <SplitReveal as="h1" intro className="display text-huge">
           Let&apos;s grow something.
         </SplitReveal>

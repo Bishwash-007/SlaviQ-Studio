@@ -1,4 +1,4 @@
-import { TransitionLink } from "@/components/motion/Transition";
+import Link from "next/link";
 import { QTail } from "@/components/ui/QTail";
 
 export default function NotFound() {
@@ -10,9 +10,9 @@ export default function NotFound() {
       <p className="mt-10 max-w-md text-lead text-bone/80">
         This page doesn&apos;t exist, but your growth plan could. Let&apos;s get you back on track.
       </p>
-      <TransitionLink href="/" className="mt-10 w-fit rounded-full bg-signal px-7 py-4 font-medium text-ink">
+      <Link href="/" className="mt-10 w-fit rounded-full bg-signal px-7 py-4 font-medium text-ink">
         Back to home
-      </TransitionLink>
+      </Link>
     </section>
   );
 }

@@ -8,7 +8,7 @@ import Link from "next/link";
 import { Wordmark } from "@/components/ui/QTail";
 import { Magnetic } from "@/components/motion/Magnetic";
 
-export function Nav() {
+export function Nav({ email }: { email: string }) {
   const bar = useRef<HTMLElement>(null);
   const menu = useRef<HTMLDivElement>(null);
   const firstRun = useRef(true);
@@ -123,8 +123,8 @@ export function Nav() {
         >
           Start a project <span aria-hidden="true">→</span>
         </Link>
-        <a href={`mailto:${site.email}`} className="eyebrow mt-8 text-mute">
-          {site.email}
+        <a href={`mailto:${email}`} className="eyebrow mt-8 text-mute">
+          {email}
         </a>
       </div>
     </>

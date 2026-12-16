@@ -2,14 +2,14 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP, MOTION_QUERIES } from "@/lib/gsap";
-import { steps } from "@/content/site";
+import type { SiteSettings } from "@/lib/validation/admin/site";
 import { Q_TAIL_PATH } from "@/components/ui/QTail";
 
 /**
  * Pinned on desktop: the Q tail grows across the section as you scroll and
  * each step lights up when the line reaches it.
  */
-export function Process() {
+export function Process({ steps }: { steps: SiteSettings["steps"] }) {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(

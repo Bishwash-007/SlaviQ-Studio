@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
-import { projects } from "@/content/work";
+import { getProjects } from "@/lib/content";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const projects = await getProjects();
   const pages = ["", "/work", "/services", "/about", "/contact"].map((path) => ({
     url: `${site.url}${path}`,
     changeFrequency: "monthly" as const,

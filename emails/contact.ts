@@ -1,13 +1,5 @@
 import type { ContactInput } from "@/lib/validation/contact";
-
-const esc = (s: string) =>
-  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-
-const shell = (body: string) => `<!doctype html><html><body style="margin:0;background:#0a0a0b;padding:40px 16px;font-family:Helvetica,Arial,sans-serif;color:#ece8e1">
-<table role="presentation" width="100%" style="max-width:560px;margin:0 auto"><tr><td>
-<p style="font-size:22px;font-weight:600;margin:0 0 32px">SlaviQ<span style="color:#c8ff3d">.</span></p>
-${body}
-</td></tr></table></body></html>`;
+import { ACCENT, esc, shell } from "./layout";
 
 const row = (label: string, value: string) =>
   `<tr><td style="padding:10px 0;border-bottom:1px solid #2a2a2e;color:#8d8a85;width:120px;vertical-align:top">${label}</td><td style="padding:10px 0;border-bottom:1px solid #2a2a2e">${value}</td></tr>`;
@@ -18,7 +10,7 @@ export function notificationEmail(d: ContactInput) {
   const html = shell(`<h1 style="font-size:28px;line-height:1.1;margin:0 0 24px">New project brief</h1>
 <table role="presentation" width="100%" style="border-collapse:collapse;font-size:15px">
 ${row("Name", esc(d.name))}
-${row("Email", `<a href="mailto:${esc(d.email)}" style="color:#c8ff3d">${esc(d.email)}</a>`)}
+${row("Email", `<a href="mailto:${esc(d.email)}" style="color:${ACCENT}">${esc(d.email)}</a>`)}
 ${row("Company", esc(d.company || "—"))}
 ${row("Services", esc(d.services.join(", ")))}
 ${row("Budget", esc(d.budget))}

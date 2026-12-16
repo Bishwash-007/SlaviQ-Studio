@@ -1,3 +1,4 @@
+// Seed data only: imported once into Neon by scripts/seed.ts. The live site reads lib/content.ts.
 export type Project = {
   slug: string;
   client: string;

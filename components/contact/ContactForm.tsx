@@ -10,8 +10,7 @@ import {
   contactSchema,
   type ContactInput,
 } from "@/lib/validation/contact";
-import { sendBrief } from "@/app/contact/actions";
-import { site } from "@/content/site";
+import { sendBrief } from "@/app/(site)/contact/actions";
 
 const inputClass =
   "w-full border-b border-line bg-transparent py-4 text-lead outline-none transition-colors duration-300 placeholder:text-bone/30 focus:border-signal aria-[invalid=true]:border-red-400";
@@ -36,7 +35,7 @@ function Chip({ type, label, ...input }: { type: "checkbox" | "radio"; label: st
   );
 }
 
-export function ContactForm() {
+export function ContactForm({ email }: { email: string }) {
   const root = useRef<HTMLDivElement>(null);
   const [isPending, startTransition] = useTransition();
   const [serverError, setServerError] = useState<string | null>(null);
@@ -215,8 +214,8 @@ export function ContactForm() {
             {serverError && (
               <p role="alert" className="field-error text-red-300">
                 {serverError}{" "}
-                <a href={`mailto:${site.email}`} className="underline underline-offset-4">
-                  {site.email}
+                <a href={`mailto:${email}`} className="underline underline-offset-4">
+                  {email}
                 </a>
               </p>
             )}

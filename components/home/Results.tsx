@@ -2,10 +2,10 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP, MOTION_QUERIES } from "@/lib/gsap";
-import { stats } from "@/content/site";
+import type { SiteSettings } from "@/lib/validation/admin/site";
 
 /** Numbers count up once when the row scrolls into view. */
-export function Results() {
+export function Results({ stats }: { stats: SiteSettings["stats"] }) {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(

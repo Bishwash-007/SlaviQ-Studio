@@ -1,3 +1,6 @@
+// name/url/tagline/description/nav are used directly by the site.
+// email/location/socials, stats, clients and steps are seed data only: the live
+// values are edited in the admin (Site copy) and read via lib/content.ts.
 export const site = {
   name: "SlaviQ Studio",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://slaviq.studio",

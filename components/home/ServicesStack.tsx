@@ -2,12 +2,12 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP, ScrollTrigger, MOTION_QUERIES } from "@/lib/gsap";
-import { services } from "@/content/services";
+import type { Service } from "@/lib/content";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import Link from "next/link";
 
 /** Service cards that pin and stack; each one settles back as the next arrives. */
-export function ServicesStack() {
+export function ServicesStack({ services }: { services: Service[] }) {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(

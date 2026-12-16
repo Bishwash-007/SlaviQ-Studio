@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { gsap, useGSAP, MOTION_QUERIES } from "@/lib/gsap";
-import { projects } from "@/content/work";
+import type { Project } from "@/lib/content";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import Link from "next/link";
 
@@ -11,7 +11,7 @@ import Link from "next/link";
  * An index of projects. On desktop a preview image trails the cursor and
  * swaps as you move between rows.
  */
-export function SelectedWork({ limit = 5 }: { limit?: number }) {
+export function SelectedWork({ projects, limit = 5 }: { projects: Project[]; limit?: number }) {
   const root = useRef<HTMLElement>(null);
   const preview = useRef<HTMLDivElement>(null);
   const list = projects.slice(0, limit);

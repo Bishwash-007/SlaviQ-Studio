@@ -2,12 +2,6 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { site } from "@/content/site";
-import { SmoothScroll } from "@/components/motion/SmoothScroll";
-import { RouteChange } from "@/components/motion/RouteChange";
-import { Preloader } from "@/components/motion/Preloader";
-import { Cursor } from "@/components/motion/Cursor";
-import { Nav } from "@/components/layout/Nav";
-import { Footer } from "@/components/layout/Footer";
 
 const clash = localFont({
   variable: "--font-clash",
@@ -45,16 +39,6 @@ export const viewport: Viewport = {
 // CSS can hide/show the right things without a flash.
 const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('slaviq:preloaded'))d.classList.add('preloaded')}catch(e){}if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('reduced')})()`;
 
-const orgJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: site.name,
-  url: site.url,
-  email: site.email,
-  description: site.description,
-  sameAs: site.socials.map((s) => s.href),
-};
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -64,28 +48,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
-        />
       </head>
-      <body className="bg-ink text-bone">
-        <a
-          href="#main"
-          className="eyebrow fixed left-4 top-4 z-[90] -translate-y-20 bg-signal px-3 py-2 text-ink focus:translate-y-0"
-        >
-          Skip to content
-        </a>
-        <RouteChange />
-        <Nav />
-        <SmoothScroll>
-          <main id="main">{children}</main>
-          <Footer />
-        </SmoothScroll>
-        <Cursor />
-        <Preloader />
-        <div className="grain" aria-hidden="true" />
-      </body>
+      <body className="bg-ink text-bone">{children}</body>
     </html>
   );
 }

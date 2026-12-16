@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { gsap, useGSAP, Flip, ScrollTrigger } from "@/lib/gsap";
-import type { Project } from "@/content/work";
+import type { Project } from "@/lib/content";
 import Link from "next/link";
 
 const FILTERS = ["All", "Strategy", "Branding", "Marketing", "Digital"] as const;

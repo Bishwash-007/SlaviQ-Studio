@@ -53,6 +53,8 @@ Next.js here is newer than most training data. Before writing Next.js code, read
 - **Uploads**: browser asks `createUpload` for a 5-minute presigned PUT, uploads straight to the bucket, then `confirmUpload` HEAD-checks the object and records a `media` row. The bucket is **private** (Neon can't change access level after creation), so images are served by `app/media/[...key]/route.ts` at `/media/<key>` with immutable cache headers. Neon storage needs `forcePathStyle: true` and `requestChecksumCalculation: "WHEN_REQUIRED"` (`lib/storage.ts`).
 - **Drizzle gotcha**: column refs inside raw `sql` subqueries render unqualified; write those subqueries in plain SQL with table-qualified names (see `listTeam`). Better Auth timestamps are `timestamp` without zone, stored as UTC.
 - **Rate limiting** (production only) is stored in Postgres (`rate_limit` table) so it holds across serverless instances: 5 sign-in attempts/minute, 3 reset requests/5 minutes.
+- The contact form has its own limit (5 briefs per visitor per 10 minutes) via `lib/rate-limit.ts`, which shares the `rate_limit` table using `contact:`-prefixed keys and hashed IPs.
+- **Session cookie cache is deliberately off**: it can keep a revoked session alive, and suspensions/password changes must apply immediately. Don't re-enable it.
 - **Migrations are not run on deploy.** Run `npm run db:migrate` against the target database before pushing code that needs a new migration.
 - Scripts that import app modules run with `tsx --conditions=react-server --env-file=.env` (because of `server-only`).
 

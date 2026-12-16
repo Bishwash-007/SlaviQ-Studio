@@ -68,10 +68,9 @@ export const auth = betterAuth({
       "/request-password-reset": { window: 300, max: 3 },
     },
   },
-  session: {
-    // Short cookie cache keeps admin navigation fast; role/ban changes apply within a minute.
-    cookieCache: { enabled: true, maxAge: 60 },
-  },
+  // No cookie cache: every request checks the session row, so suspending,
+  // removing or changing a password takes effect immediately. (The cache can
+  // re-sign itself from the cookie and keep a revoked session alive.)
   plugins: [
     admin({ ac, roles, defaultRole: "editor", adminRoles: ["admin"] }),
     // Must be last: lets server actions set auth cookies.

@@ -3,6 +3,7 @@
 import { eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { refresh } from "next/cache";
+import { z } from "zod";
 import { db, schema } from "@/lib/db";
 import { requireAdmin, requireUser } from "@/lib/dal";
 import { invalid, type ActionResult } from "@/lib/admin/result";
@@ -28,7 +29,7 @@ export async function addLeadNote(input: unknown): Promise<ActionResult> {
 
 export async function deleteLead(id: string): Promise<ActionResult> {
   await requireAdmin();
-  if (typeof id !== "string") return { ok: false, error: "Missing lead." };
+  if (!z.uuid().safeParse(id).success) return { ok: false, error: "Bad request." };
   await db.delete(schema.lead).where(eq(schema.lead.id, id));
   redirect("/admin/leads");
 }

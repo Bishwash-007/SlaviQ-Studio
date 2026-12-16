@@ -1,6 +1,6 @@
 "use server";
 
-import { and, eq, ne, sql } from "drizzle-orm";
+import { and, eq, inArray, ne, sql } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { updateTag } from "next/cache";
 import { z } from "zod";
@@ -23,6 +23,12 @@ export async function saveProject(id: string | null, input: unknown): Promise<Ac
     columns: { id: true },
   });
   if (clash) return { ok: false, error: "That URL is taken.", fieldErrors: { slug: ["Another project already uses this URL."] } };
+
+  const wanted = [...new Set([d.coverMediaId, ...d.galleryMediaIds])];
+  const found = await db.select({ id: schema.media.id }).from(schema.media).where(inArray(schema.media.id, wanted));
+  if (found.length !== wanted.length) {
+    return { ok: false, error: "An image was deleted. Choose it again.", fieldErrors: { coverMediaId: ["Choose the cover again."] } };
+  }
 
   const values = { ...d, approach: approach.map((a) => a.text) };
   let savedId = id;

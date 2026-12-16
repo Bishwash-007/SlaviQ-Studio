@@ -15,7 +15,11 @@ export const createUploadSchema = z.object({
 export const confirmUploadSchema = z.object({
   key: z.string().regex(/^uploads\/[\w-]+\.(jpg|png|webp|avif)$/),
   contentType: z.enum(UPLOAD_TYPES),
-  size: z.number().int().positive(),
+  size: z
+    .number()
+    .int()
+    .positive()
+    .max(MAX_UPLOAD_MB * 1024 * 1024),
   width: z.number().int().positive().max(20000),
   height: z.number().int().positive().max(20000),
   alt: z.string().trim().max(200),

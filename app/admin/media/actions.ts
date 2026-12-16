@@ -2,11 +2,12 @@
 
 import { eq, sql } from "drizzle-orm";
 import { refresh, updateTag } from "next/cache";
+import { z } from "zod";
 import { db, schema } from "@/lib/db";
 import { requireUser } from "@/lib/dal";
 import { invalid, type ActionResult } from "@/lib/admin/result";
 import { IMAGE_TYPES, deleteObject, headObject, mediaUrl, presignUpload } from "@/lib/storage";
-import { confirmUploadSchema, createUploadSchema, mediaAltSchema } from "@/lib/validation/admin/media";
+import { MAX_UPLOAD_MB, confirmUploadSchema, createUploadSchema, mediaAltSchema } from "@/lib/validation/admin/media";
 
 export type MediaItem = typeof schema.media.$inferSelect;
 
@@ -27,12 +28,16 @@ export async function confirmUpload(input: unknown): Promise<ActionResult<MediaI
   const parsed = confirmUploadSchema.safeParse(input);
   if (!parsed.success) return invalid(parsed.error);
   const d = parsed.data;
+  // A presigned PUT can't cap the body size, so check what actually landed
+  // and remove anything that doesn't match what was approved.
+  let actual: number | undefined;
   try {
-    const head = await headObject(d.key);
-    if (!head.ContentLength || head.ContentLength !== d.size) {
-      return { ok: false, error: "The upload didn't finish. Try again." };
-    }
+    actual = (await headObject(d.key)).ContentLength;
   } catch {
+    return { ok: false, error: "The upload didn't finish. Try again." };
+  }
+  if (actual !== d.size || actual > MAX_UPLOAD_MB * 1024 * 1024) {
+    await deleteObject(d.key).catch(() => {});
     return { ok: false, error: "The upload didn't finish. Try again." };
   }
   const [row] = await db
@@ -55,7 +60,8 @@ export async function updateMediaAlt(input: unknown): Promise<ActionResult> {
 
 export async function deleteMedia(id: string): Promise<ActionResult> {
   await requireUser();
-  const item = await db.query.media.findFirst({ where: eq(schema.media.id, String(id)) });
+  if (!z.uuid().safeParse(id).success) return { ok: false, error: "Bad request." };
+  const item = await db.query.media.findFirst({ where: eq(schema.media.id, id) });
   if (!item) return { ok: false, error: "That image no longer exists." };
   const [{ n }] = await db
     .select({ n: sql<number>`count(*)`.mapWith(Number) })

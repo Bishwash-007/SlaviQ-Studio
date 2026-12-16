@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { authClient } from "@/lib/auth-client";
@@ -19,12 +20,10 @@ export function UserMenu({ name, email, role }: { name: string; email: string; r
       <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-ink-3 text-[13px] font-semibold uppercase">
         {name.slice(0, 1)}
       </span>
-      <span className="min-w-0 flex-1">
+      <Link href="/admin/profile" className="min-w-0 flex-1 rounded-sm hover:text-bone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal" title={`${email}: edit your profile`}>
         <span className="block truncate text-sm">{name}</span>
-        <span className="block truncate text-[12px] capitalize text-mute" title={email}>
-          {role}
-        </span>
-      </span>
+        <span className="block truncate text-[12px] capitalize text-mute">{role} · Profile</span>
+      </Link>
       <button
         type="button"
         onClick={signOut}

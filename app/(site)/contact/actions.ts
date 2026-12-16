@@ -3,6 +3,7 @@
 import { z } from "zod";
 import { db, schema } from "@/lib/db";
 import { fromAddress, sendEmail, TEST_SENDER } from "@/lib/email";
+import { clientKey, rateLimit } from "@/lib/rate-limit";
 import { contactSchema, type ContactResult } from "@/lib/validation/contact";
 import { autoReplyEmail, notificationEmail } from "@/emails/contact";
 
@@ -21,6 +22,12 @@ export async function sendBrief(input: unknown): Promise<ContactResult> {
 
   // Bots fill the honeypot or submit instantly. Pretend it worked so they move on.
   if (data.website || Date.now() - data.startedAt < MIN_FILL_MS) return { ok: true };
+
+  // At most 5 briefs per visitor per 10 minutes, to stop floods of spam.
+  const visitor = await clientKey();
+  if (visitor && !(await rateLimit(`contact:${visitor}`, 5, 600))) {
+    return { ok: false, error: "That's a lot of briefs in a short time. Please wait a few minutes and try again." };
+  }
 
   // Save first, so a brief is never lost if email delivery fails.
   try {

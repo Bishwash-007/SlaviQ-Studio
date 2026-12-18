@@ -3,7 +3,7 @@
 // values are edited in the admin (Site copy) and read via lib/content.ts.
 export const site = {
   name: "SlaviQ Studio",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://slaviqstudio.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://wwww.slaviqstudio.com",
   tagline: "We grow brands that refuse to stay small.",
   description:
     "SlaviQ Studio is an independent growth agency. Strategy, branding and marketing for businesses ready for their next size up.",

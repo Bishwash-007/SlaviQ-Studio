@@ -43,9 +43,20 @@ export const clients = [
 ] as const;
 
 export const steps = [
-  { step: "Think", body: "Creativity backed by strategy. Every idea starts with who it's for and what it needs to do." },
-  { step: "Distil", body: "Minimal, purposeful and impactful design. If something doesn't earn its place, it goes." },
-  { step: "Refine", body: "Attention to every detail, from the spacing in a logo to the last pixel on a page." },
-  { step: "Talk", body: "Clear communication and collaborative workflows. You always know where things stand." },
-  { step: "Deliver", body: "Quality-driven execution from concept to completion, finished properly and on time." },
+  {
+    step: "Listen",
+    body: "Two weeks inside your business. Customers, numbers, competitors, the awkward truths nobody puts in a brief.",
+  },
+  {
+    step: "Decide",
+    body: "One clear position and a plan with targets attached. If it can't be measured, it isn't in the plan.",
+  },
+  {
+    step: "Build",
+    body: "Identity, site, content and campaigns made by one senior team, in weekly drops you can react to.",
+  },
+  {
+    step: "Grow",
+    body: "We stay on, read the data and keep pushing what works. Growth is a habit, not a launch day.",
+  },
 ] as const;

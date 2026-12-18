@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type CSSProperties } from "react";
+import { useRef } from "react";
 import { gsap, useGSAP, MOTION_QUERIES } from "@/lib/gsap";
 import type { SiteSettings } from "@/lib/validation/admin/site";
 import { Q_TAIL_PATH } from "@/components/ui/QTail";
@@ -35,8 +35,8 @@ export function Process({ steps }: { steps: SiteSettings["steps"] }) {
   return (
     <section ref={root} className="relative flex min-h-svh flex-col justify-center overflow-hidden px-gutter py-24">
       <div className="mb-12 flex flex-wrap items-end justify-between gap-6 md:mb-20">
-        <h2 className="display text-huge">Our approach</h2>
-        <p className="eyebrow text-mute">How we work</p>
+        <h2 className="display text-huge">How we grow you</h2>
+        <p className="eyebrow text-mute">The process</p>
       </div>
 
       <svg
@@ -50,10 +50,7 @@ export function Process({ steps }: { steps: SiteSettings["steps"] }) {
           vectorEffect="non-scaling-stroke" strokeLinecap="round" />
       </svg>
 
-      <ol
-        className="relative grid gap-10 md:grid-cols-[repeat(var(--steps),minmax(0,1fr))] md:gap-8"
-        style={{ "--steps": steps.length } as CSSProperties}
-      >
+      <ol className="relative grid gap-10 md:grid-cols-4 md:gap-8">
         {steps.map((p) => (
           <li key={p.step} className="pr-step border-t border-line pt-6">
             <h3 className="pr-num display text-big">{p.step}</h3>

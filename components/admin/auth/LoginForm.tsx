@@ -49,7 +49,14 @@ function SignIn({ next, notice, onForgot }: { next: string; notice?: string; onF
     setError(null);
     const { error } = await authClient.signIn.email(values);
     if (error) {
-      setError(error.status === 429 ? "Too many attempts. Wait a minute and try again." : "Wrong email or password.");
+      setError(
+        error.status === 429
+          ? "Too many attempts. Wait a minute and try again."
+          : error.status === 401
+            ? "Wrong email or password."
+            : // Config problems (e.g. INVALID_ORIGIN when BETTER_AUTH_URL doesn't match the site) must not pass as a bad password.
+              `Sign-in failed: ${error.message || error.statusText || `error ${error.status}`}`,
+      );
       return;
     }
     router.replace(next);

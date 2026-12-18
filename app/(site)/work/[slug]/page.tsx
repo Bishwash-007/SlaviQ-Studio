@@ -9,7 +9,11 @@ import Link from "next/link";
 import { Parallax } from "@/components/motion/Parallax";
 
 export async function generateStaticParams() {
-  return (await getProjects()).map((p) => ({ slug: p.slug }));
+  const projects = await getProjects();
+  // Cache Components rejects an empty list, so the build would fail whenever no
+  // case study is published. The placeholder matches no project → notFound().
+  if (projects.length === 0) return [{ slug: "__placeholder__" }];
+  return projects.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {

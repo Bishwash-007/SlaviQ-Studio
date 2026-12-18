@@ -24,7 +24,7 @@ const satoshi = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} — Growth agency`, template: `%s — ${site.name}` },
+  title: { default: `${site.name} — Creative studio`, template: `%s — ${site.name}` },
   description: site.description,
   openGraph: { siteName: site.name, type: "website" },
   twitter: { card: "summary_large_image" },

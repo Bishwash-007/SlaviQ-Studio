@@ -55,7 +55,7 @@ export function Preloader() {
           <span className="pl-meta block">
             <Wordmark className="h-4 w-auto md:h-5" />
           </span>
-          <span className="pl-meta eyebrow block">Growth agency</span>
+          <span className="pl-meta eyebrow block">Creative studio</span>
         </div>
         <QTail strokeWidth={8} className="mx-auto w-[min(70vw,560px)] text-signal" />
         <div className="flex items-end justify-between overflow-hidden">

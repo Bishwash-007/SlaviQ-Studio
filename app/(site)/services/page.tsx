@@ -7,7 +7,7 @@ import { Clients } from "@/components/home/Clients";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Strategy, branding, marketing and digital — four disciplines run by one senior team.",
+  description: "Brand identity, graphic design, social media design and web design from one independent studio.",
 };
 
 export default async function ServicesPage() {
@@ -15,8 +15,8 @@ export default async function ServicesPage() {
   return (
     <>
       <PageHeader
-        title="Everything it takes to grow."
-        intro="Most agencies do one part and hand you to the next. We keep strategy, brand, marketing and digital under one roof, so nothing gets lost between them."
+        title="Built to stand out."
+        intro="Brand, graphic, social and web under one roof, so your brand looks and feels like itself everywhere it shows up."
       />
 
       <div className="px-gutter">

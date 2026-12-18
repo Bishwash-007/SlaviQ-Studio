@@ -37,11 +37,11 @@ export function Manifesto() {
 
   return (
     <section ref={root} className="grid gap-10 px-gutter py-[22vh] md:grid-cols-12">
-      <p className="eyebrow text-mute md:col-span-3">What we believe</p>
+      <p className="eyebrow text-mute md:col-span-3">Our philosophy</p>
       <p ref={text} className="display text-big leading-[1.02] md:col-span-9">
-        Most businesses don&apos;t need more noise. They need a sharper story, a brand people{" "}
-        <span className="text-signal">remember</span> and marketing that pays for itself. We build all
-        three, then stay to make them <span className="text-signal">grow</span>.
+        We don&apos;t design to blend in. We design to make brands recognizable,{" "}
+        <span className="text-signal">memorable</span>, and{" "}
+        <span className="text-signal">impossible to ignore</span>.
       </p>
     </section>
   );

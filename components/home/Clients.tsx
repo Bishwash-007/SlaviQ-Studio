@@ -4,7 +4,7 @@ import { Marquee } from "@/components/motion/Marquee";
 export function Clients({ clients }: { clients: SiteSettings["clients"] }) {
   return (
     <section aria-label="Clients" className="border-y border-line py-10">
-      <p className="eyebrow mb-8 px-gutter text-mute">Trusted by teams who wanted more</p>
+      <p className="eyebrow mb-8 px-gutter text-mute">Brands we&apos;ve worked with</p>
       <Marquee duration={40}>
         {clients.map((c) => (
           <span key={c} className="display flex items-center whitespace-nowrap text-big text-bone/90">

@@ -5,7 +5,7 @@ import { WorkGrid } from "@/components/work/WorkGrid";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Growth stories from brands we have repositioned, rebuilt and relaunched.",
+  description: "Brands and digital experiences designed by SlaviQ Studio.",
 };
 
 export default async function WorkPage() {
@@ -14,7 +14,7 @@ export default async function WorkPage() {
     <>
       <PageHeader
         title="Proof, not promises."
-        intro="A selection of businesses we've helped get bigger. Every one of them started with a brief that said 'we know we're better than this'."
+        intro="A selection of brands we've helped stand out. Every one started with an ambitious idea and a refusal to blend in."
       />
       <WorkGrid projects={projects} />
     </>

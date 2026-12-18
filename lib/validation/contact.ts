@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const SERVICE_OPTIONS = ["Strategy", "Branding", "Marketing", "Digital", "Not sure yet"] as const;
+export const SERVICE_OPTIONS = ["Brand Identity", "Graphic Design", "Social Media Design", "Web Design", "Not sure yet"] as const;
 export const BUDGET_OPTIONS = ["Under $10k", "$10k – $25k", "$25k – $50k", "$50k+", "Let's discuss"] as const;
 
 /** Shared by the client form (React Hook Form) and the server action. */

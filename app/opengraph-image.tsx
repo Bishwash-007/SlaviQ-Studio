@@ -28,9 +28,9 @@ export default async function OpengraphImage() {
       >
         <img src={logo} width={316} height={75} alt="" />
         <div style={{ display: "flex", flexDirection: "column", fontSize: 104, lineHeight: 0.95, letterSpacing: -4 }}>
-          <span>We grow brands that</span>
+          <span>We design brands</span>
           <span>
-            refuse to stay&nbsp;<span style={{ color: "#fe0000" }}>small.</span>
+            built to stand&nbsp;<span style={{ color: "#fe0000" }}>out.</span>
           </span>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const PROJECT_SERVICES = ["Strategy", "Branding", "Marketing", "Digital"] as const;
+export const PROJECT_SERVICES = ["Brand Identity", "Graphic Design", "Social Media Design", "Web Design"] as const;
 
 const text = (max: number, msg = "Required.") => z.string().trim().min(1, { error: msg }).max(max);
 

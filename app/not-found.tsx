@@ -8,7 +8,7 @@ export default function NotFound() {
       <h1 className="display text-mega">Lost?</h1>
       <QTail strokeWidth={6} className="mt-2 w-[min(60vw,480px)] text-signal" />
       <p className="mt-10 max-w-md text-lead text-bone/80">
-        This page doesn&apos;t exist, but your growth plan could. Let&apos;s get you back on track.
+        This page doesn&apos;t exist. Let&apos;s get you back to something worth seeing.
       </p>
       <Link href="/" className="mt-10 w-fit rounded-full bg-signal px-7 py-4 font-medium text-ink">
         Back to home

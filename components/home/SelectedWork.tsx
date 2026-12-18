@@ -74,7 +74,7 @@ export function SelectedWork({ projects, limit = 5 }: { projects: Project[]; lim
         <SplitReveal as="h2" className="display text-huge">
           Selected work
         </SplitReveal>
-        <p className="eyebrow text-mute">Recent growth stories</p>
+        <p className="eyebrow text-mute">Selected work</p>
       </div>
 
       <ul className="wk-list border-t border-line">

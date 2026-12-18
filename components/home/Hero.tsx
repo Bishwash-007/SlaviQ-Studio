@@ -8,7 +8,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import Link from "next/link";
 import { QTail } from "@/components/ui/QTail";
 
-const LINES = ["We grow brands", "that refuse", "to stay small."];
+const LINES = ["We design", "brands built", "to stand out."];
 
 export function Hero() {
   const root = useRef<HTMLElement>(null);
@@ -42,8 +42,8 @@ export function Hero() {
   return (
     <section ref={root} className="relative flex min-h-svh flex-col justify-between px-gutter pb-8 pt-28 md:pt-32">
       <Reveal intro stagger={0.08} y={16} className="flex flex-wrap justify-between gap-3 text-mute">
-        <span className="eyebrow">Independent growth agency</span>
-        <span className="eyebrow hidden sm:block">Strategy · Branding · Marketing · Digital</span>
+        <span className="eyebrow">Independent creative studio</span>
+        <span className="eyebrow hidden sm:block">Brand · Graphic · Social · Web</span>
         <span className="eyebrow">Est. 2026</span>
       </Reveal>
 
@@ -57,7 +57,7 @@ export function Hero() {
             <SplitReveal as="span" intro delay={0.12 * i} className="block">
               {i === 2 ? (
                 <>
-                  to stay <em className="not-italic text-signal">small.</em>
+                  to stand <em className="not-italic text-signal">out.</em>
                 </>
               ) : (
                 line
@@ -76,8 +76,8 @@ export function Hero() {
       <div className="grid items-end gap-8 md:grid-cols-12">
         <Reveal intro delay={0.5} className="max-w-md text-lead text-bone/80 md:col-span-5">
           <p>
-            Strategy, branding and marketing for businesses ready for their next size up. One senior
-            team, from first insight to measurable growth.
+            An independent creative studio turning ambitious ideas into distinctive brands and
+            digital experiences.
           </p>
         </Reveal>
         <Reveal intro delay={0.65} className="flex items-center gap-6 md:col-span-7 md:justify-end">

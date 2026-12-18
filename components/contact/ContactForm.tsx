@@ -184,7 +184,7 @@ export function ContactForm({ email }: { email: string }) {
             <textarea
               id="message"
               rows={5}
-              placeholder="Where you are now, where you want to be, and anything we should know."
+              placeholder="What you’re making, who it’s for, and anything we should know."
               className={`${inputClass} resize-none`}
               aria-invalid={!!errors.message}
               aria-describedby={describedBy("message")}

@@ -11,7 +11,7 @@ export function FooterCta() {
 
   return (
     <div className="pb-[14vh] pt-[18vh]">
-      <p className="eyebrow mb-6 text-mute">Have a business that wants to grow?</p>
+      <p className="eyebrow mb-6 text-mute">Have an idea that deserves to stand out?</p>
       <Link href="/contact" data-cursor="Let's go" className="group block">
         <SplitReveal as="span" className="display block text-mega transition-colors duration-500 group-hover:text-signal">
           Let&apos;s talk.

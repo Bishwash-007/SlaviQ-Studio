@@ -59,7 +59,7 @@ export function ServicesStack({ services }: { services: Service[] }) {
         <SplitReveal as="h2" className="display text-huge">
           What we do
         </SplitReveal>
-        <p className="eyebrow text-mute">Four disciplines, one team</p>
+        <p className="eyebrow text-mute">Four disciplines, one studio</p>
       </div>
 
       <ol className="space-y-6 md:space-y-0">

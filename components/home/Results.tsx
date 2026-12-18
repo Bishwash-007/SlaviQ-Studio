@@ -34,7 +34,7 @@ export function Results({ stats }: { stats: SiteSettings["stats"] }) {
 
   return (
     <section ref={root} className="px-gutter py-[14vh]">
-      <p className="eyebrow mb-12 text-mute">Results, not reports</p>
+      <p className="eyebrow mb-12 text-mute">The studio in numbers</p>
       <dl className="grid border-t border-line sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((s) => (
           <div key={s.label} className="flex flex-col border-b border-line py-8 sm:odd:border-r lg:border-r lg:px-6 lg:first:pl-0 lg:last:border-r-0">

@@ -10,17 +10,17 @@ import { getSiteSettings } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "An independent studio of strategists, designers, marketers and developers who measure success in growth.",
+  description: "An independent creative studio turning ambitious ideas into distinctive brands and digital experiences.",
 };
 
 const VALUES = [
-  { title: "Say the plain thing", body: "No jargon, no 40-slide decks. If we can't explain it simply, we haven't thought hard enough." },
-  { title: "Numbers keep us honest", body: "Every project has targets. We report on them, good news or not." },
-  { title: "Senior people, always", body: "The people who pitch are the people who do the work. No hand-offs to juniors." },
-  { title: "Taste is a tool", body: "Good-looking work earns attention. Useful work keeps it. We insist on both." },
+  { title: "Don't blend in", body: "Safe design is forgettable design. Every brand we touch should be recognizable at a glance." },
+  { title: "Ideas with a reason", body: "Creativity backed by strategy. Every choice we make has a why behind it." },
+  { title: "Less, but louder", body: "Minimal, purposeful and impactful. If an element doesn't earn its place, it goes." },
+  { title: "Details are the work", body: "Attention to every detail, from the first sketch to the final file." },
 ];
 
-const ROLES = ["Strategy", "Brand design", "Copy & content", "Performance marketing", "Web & product", "Data & reporting"];
+const ROLES = ["Brand identity", "Logo design", "Graphic design", "Print & digital", "Social media design", "Web design"];
 
 export default async function AboutPage() {
   const { stats } = await getSiteSettings();
@@ -28,7 +28,7 @@ export default async function AboutPage() {
     <>
       <PageHeader
         title="Small studio. Big appetite."
-        intro="SlaviQ is an independent growth agency. We started because we were tired of beautiful brands that didn't sell and marketing that didn't look like anything. So we do both, properly."
+        intro="SlaviQ is an independent creative studio. We turn ambitious ideas into distinctive brands and digital experiences: built on strategy, finished with care, designed to stand out."
       />
 
       <Parallax className="relative mx-gutter aspect-[16/9] overflow-hidden rounded-2xl bg-ink-3">
@@ -51,7 +51,7 @@ export default async function AboutPage() {
         <div className="md:col-span-6">
           <p className="eyebrow mb-8 text-mute">Who you&apos;ll work with</p>
           <SplitReveal as="h2" className="display text-huge">
-            One team. Every skill growth needs.
+            One studio. Every skill your brand needs.
           </SplitReveal>
           <Reveal as="ul" stagger={0.05} y={12} className="mt-10 flex flex-wrap gap-2">
             {ROLES.map((r) => (

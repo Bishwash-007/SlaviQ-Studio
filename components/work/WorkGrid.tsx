@@ -4,9 +4,10 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { gsap, useGSAP, Flip, ScrollTrigger } from "@/lib/gsap";
 import type { Project } from "@/lib/content";
+import { PROJECT_SERVICES } from "@/lib/validation/admin/project";
 import Link from "next/link";
 
-const FILTERS = ["All", "Strategy", "Branding", "Marketing", "Digital"] as const;
+const FILTERS = ["All", ...PROJECT_SERVICES] as const;
 type Filter = (typeof FILTERS)[number];
 
 /** Case-study grid; filtering reflows the cards with Flip. */

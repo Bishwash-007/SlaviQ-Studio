@@ -19,7 +19,7 @@ export function HireButtons({ links }: { links: SiteSettings["hireLinks"] }) {
 }
 
 function HireButtonsView({ links }: { links: SiteSettings["hireLinks"] }) {
-  const root = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLElement>(null);
 
   useGSAP(
     () => {
@@ -72,31 +72,35 @@ function HireButtonsView({ links }: { links: SiteSettings["hireLinks"] }) {
   );
 
   return (
-    <div
+    <nav
       ref={root}
-      className="invisible fixed right-4 z-30 flex items-center gap-3 md:right-6"
+      aria-label="Hire us"
+      className="invisible fixed right-4 z-30 flex flex-col items-center gap-2.5 md:right-6"
       style={{ bottom: "max(1rem, env(safe-area-inset-bottom))" }}
     >
-      {links.map((l) => (
-        <a
-          key={l.href}
-          href={l.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-cursor="Hire"
-          aria-label={`${l.label} (opens in a new tab)`}
-          className="group relative grid size-12 place-items-center rounded-full shadow-lg shadow-black/40 transition-transform duration-300 ease-out-expo hover:-translate-y-1 focus-visible:-translate-y-1 md:size-14"
-        >
-          <BrandMark href={l.href} />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-full right-0 mb-3 whitespace-nowrap rounded-full bg-ink-2 px-3 py-1.5 text-xs text-bone opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+      <p
+        aria-hidden="true"
+        className="eyebrow rounded-full border border-line bg-ink-2/90 px-3.5 py-1.5 text-bone shadow-lg shadow-black/40 backdrop-blur"
+      >
+        Hire us
+      </p>
+      <div className="flex items-center gap-3">
+        {links.map((l) => (
+          <a
+            key={l.href}
+            href={l.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="Hire"
+            aria-label={`${l.label} (opens in a new tab)`}
+            title={l.label}
+            className="relative grid size-12 place-items-center rounded-full shadow-lg shadow-black/40 transition-transform duration-300 ease-out-expo hover:-translate-y-1 focus-visible:-translate-y-1 md:size-14"
           >
-            {l.label}
-          </span>
-        </a>
-      ))}
-    </div>
+            <BrandMark href={l.href} />
+          </a>
+        ))}
+      </div>
+    </nav>
   );
 }
 

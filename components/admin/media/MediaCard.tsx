@@ -70,7 +70,7 @@ export function MediaCard({ item }: { item: Item }) {
             </button>
             <button
               type="button"
-              title={item.usedBy.length ? "In use by a project" : "Delete"}
+              title={item.usedBy.length ? "In use, swap it out first" : "Delete"}
               disabled={pending || item.usedBy.length > 0}
               onClick={() => {
                 if (!confirm("Delete this image? This can't be undone.")) return;

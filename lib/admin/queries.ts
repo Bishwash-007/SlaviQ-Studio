@@ -1,7 +1,8 @@
 import "server-only";
 import { and, asc, count, desc, eq, gte, ilike, inArray, or, sql, type SQL } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
-import { siteSettingSchemas, type SiteSettings } from "@/lib/validation/admin/site";
+import { IMAGE_SETTING_KEYS, siteSettingSchemas, type SiteSettings } from "@/lib/validation/admin/site";
+import { aboutIntro, aboutTeam, aboutTimeline, aboutValues } from "@/content/about";
 import type { LeadStatus } from "@/lib/validation/admin/lead";
 
 /*
@@ -145,15 +146,41 @@ export async function getServiceById(id: string) {
 
 /* ---------- Site settings ---------- */
 
+/** Used when a setting has no row yet (or an invalid one), so pages still render. */
+const SETTING_FALLBACKS: SiteSettings = {
+  stats: [],
+  clients: [],
+  steps: [],
+  contact: { email: "", location: "", socials: [] },
+  aboutIntro,
+  aboutValues,
+  aboutTeam,
+  aboutTimeline,
+};
+
 export async function getSettings(): Promise<SiteSettings> {
   const rows = await db.select().from(siteSetting);
   const map = new Map(rows.map((r) => [r.key, r.value]));
   const out = {} as Record<string, unknown>;
   for (const [key, schemaFor] of Object.entries(siteSettingSchemas)) {
     const parsed = schemaFor.safeParse(map.get(key));
-    out[key] = parsed.success ? parsed.data : schemaFor === siteSettingSchemas.contact ? { email: "", location: "", socials: [] } : [];
+    out[key] = parsed.success ? parsed.data : SETTING_FALLBACKS[key as keyof SiteSettings];
   }
   return out as SiteSettings;
+}
+
+/** Media ids chosen on site pages (About photos), with where each is used. */
+export async function settingImageUsage(): Promise<Map<string, string>> {
+  const rows = await db
+    .select({ key: siteSetting.key, value: siteSetting.value })
+    .from(siteSetting)
+    .where(inArray(siteSetting.key, [...IMAGE_SETTING_KEYS]));
+  const used = new Map<string, string>();
+  for (const r of rows) {
+    const id = (r.value as { imageId?: unknown } | null)?.imageId;
+    if (typeof id === "string") used.set(id, "About page");
+  }
+  return used;
 }
 
 /* ---------- Media ---------- */
@@ -164,9 +191,13 @@ export async function listMedia() {
   const usage = await db
     .select({ id: project.id, title: project.client, cover: project.coverMediaId, gallery: project.galleryMediaIds })
     .from(project);
+  const pageUsage = await settingImageUsage();
   return rows.map((m) => ({
     ...m,
-    usedBy: usage.filter((p) => p.cover === m.id || p.gallery.includes(m.id)).map((p) => p.title),
+    usedBy: [
+      ...usage.filter((p) => p.cover === m.id || p.gallery.includes(m.id)).map((p) => p.title),
+      ...(pageUsage.has(m.id) ? [pageUsage.get(m.id)!] : []),
+    ],
   }));
 }
 

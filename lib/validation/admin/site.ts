@@ -29,13 +29,49 @@ export const contactInfoSchema = z.object({
     .max(8),
 });
 
+/* ---------- About page ---------- */
+
+/** A media-library image, or null for the page's built-in photo. */
+const imageId = z.uuid().nullable();
+
+export const aboutIntroSchema = z.object({
+  title: text(80),
+  intro: text(500),
+  imageId,
+});
+
+export const aboutValuesSchema = z.object({
+  label: text(40),
+  items: z.array(z.object({ title: text(40), body: text(240) })).min(1).max(8),
+});
+
+export const aboutTeamSchema = z.object({
+  label: text(40),
+  heading: text(80),
+  roles: z.array(text(40)).min(1).max(16),
+  imageId,
+});
+
+export const aboutTimelineSchema = z.object({
+  heading: text(60),
+  label: text(40),
+  items: z.array(z.object({ year: text(20), title: text(60), body: text(240) })).min(1).max(10),
+});
+
 /** Every site_setting row: key → schema of its jsonb value. */
 export const siteSettingSchemas = {
   stats: statsSchema,
   clients: clientsSchema,
   steps: stepsSchema,
   contact: contactInfoSchema,
+  aboutIntro: aboutIntroSchema,
+  aboutValues: aboutValuesSchema,
+  aboutTeam: aboutTeamSchema,
+  aboutTimeline: aboutTimelineSchema,
 } as const;
+
+/** Setting keys whose value may point at a media-library image. */
+export const IMAGE_SETTING_KEYS = ["aboutIntro", "aboutTeam"] as const;
 
 export type SiteSettingKey = keyof typeof siteSettingSchemas;
 export type SiteSettings = { [K in SiteSettingKey]: z.infer<(typeof siteSettingSchemas)[K]> };
@@ -44,3 +80,6 @@ export type SiteSettings = { [K in SiteSettingKey]: z.infer<(typeof siteSettingS
 export const statsFormSchema = z.object({ items: statsSchema });
 export const clientsFormSchema = z.object({ items: z.array(z.object({ name: text(40) })).min(1).max(30) });
 export const stepsFormSchema = z.object({ items: stepsSchema });
+export const aboutTeamFormSchema = aboutTeamSchema.extend({
+  roles: z.array(z.object({ name: text(40) })).min(1).max(16),
+});

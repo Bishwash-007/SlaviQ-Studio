@@ -16,6 +16,7 @@ import { mediaUrl, putObject } from "@/lib/storage";
 import { projects } from "@/content/work";
 import { services } from "@/content/services";
 import { clients, site, stats, steps } from "@/content/site";
+import { aboutIntro, aboutTeam, aboutTimeline, aboutValues } from "@/content/about";
 import type { SiteSettings } from "@/lib/validation/admin/site";
 
 async function seedMedia(file: string, alt: string) {
@@ -74,6 +75,10 @@ async function seedSettings() {
     clients: [...clients],
     steps: steps.map((s) => ({ ...s })),
     contact: { email: site.email, location: site.location, socials: site.socials.map((s) => ({ ...s })) },
+    aboutIntro,
+    aboutValues,
+    aboutTeam,
+    aboutTimeline,
   };
   for (const [key, value] of Object.entries(values)) {
     await db.insert(schema.siteSetting).values({ key, value }).onConflictDoNothing();

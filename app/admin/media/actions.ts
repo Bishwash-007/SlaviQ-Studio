@@ -6,6 +6,7 @@ import { z } from "zod";
 import { db, schema } from "@/lib/db";
 import { requireUser } from "@/lib/dal";
 import { invalid, type ActionResult } from "@/lib/admin/result";
+import { settingImageUsage } from "@/lib/admin/queries";
 import { IMAGE_TYPES, deleteObject, headObject, mediaUrl, presignUpload } from "@/lib/storage";
 import { MAX_UPLOAD_MB, confirmUploadSchema, createUploadSchema, mediaAltSchema } from "@/lib/validation/admin/media";
 
@@ -53,8 +54,9 @@ export async function updateMediaAlt(input: unknown): Promise<ActionResult> {
   const parsed = mediaAltSchema.safeParse(input);
   if (!parsed.success) return invalid(parsed.error);
   await db.update(schema.media).set({ alt: parsed.data.alt }).where(eq(schema.media.id, parsed.data.id));
-  // Alt text is part of the cached public project data.
+  // Alt text is part of the cached public project and About page data.
   updateTag("projects");
+  updateTag("site");
   return { ok: true };
 }
 
@@ -68,6 +70,9 @@ export async function deleteMedia(id: string): Promise<ActionResult> {
     .from(schema.project)
     .where(sql`${schema.project.coverMediaId} = ${item.id} or ${item.id} = any(${schema.project.galleryMediaIds})`);
   if (n > 0) return { ok: false, error: "A project still uses this image. Swap it out there first." };
+  if ((await settingImageUsage()).has(item.id)) {
+    return { ok: false, error: "The About page still uses this image. Swap it out there first." };
+  }
   await db.delete(schema.media).where(eq(schema.media.id, item.id));
   await deleteObject(item.key).catch((err) => console.error("Media: object delete failed", item.key, err));
   refresh();

@@ -12,6 +12,7 @@ const NAV: { href: string; label: string; icon: IconName }[] = [
   { href: "/admin/leads", label: "Leads", icon: "leads" },
   { href: "/admin/work", label: "Work", icon: "work" },
   { href: "/admin/services", label: "Services", icon: "services" },
+  { href: "/admin/about", label: "About page", icon: "team" },
   { href: "/admin/site", label: "Site copy", icon: "site" },
   { href: "/admin/media", label: "Media", icon: "media" },
 ];

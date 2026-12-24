@@ -4,6 +4,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { db, schema } from "@/lib/db";
 import { getSettings as readSettings } from "@/lib/admin/queries";
 import type { SiteSettings } from "@/lib/validation/admin/site";
+import { aboutFallbackImages } from "@/content/about";
 
 /*
  * Public-site reads. Cached indefinitely and tagged; admin server actions call
@@ -92,4 +93,30 @@ export async function getSiteSettings(): Promise<SiteSettings> {
   cacheTag("site");
   cacheLife("max");
   return readSettings();
+}
+
+export type AboutImage = { url: string; alt: string };
+
+/** About page copy with its chosen images resolved (built-in photos when none is set). */
+export async function getAbout() {
+  "use cache";
+  cacheTag("site");
+  cacheLife("max");
+  const { aboutIntro, aboutValues, aboutTeam, aboutTimeline, stats } = await readSettings();
+  const ids = [aboutIntro.imageId, aboutTeam.imageId].filter((id): id is string => !!id);
+  const rows = ids.length
+    ? await db.select({ id: media.id, url: media.url, alt: media.alt }).from(media).where(inArray(media.id, ids))
+    : [];
+  const byId = new Map(rows.map((r) => [r.id, r]));
+  const image = (id: string | null, fallback: AboutImage, label: string): AboutImage => {
+    const m = id ? byId.get(id) : undefined;
+    return m ? { url: m.url, alt: m.alt || label } : fallback;
+  };
+  return {
+    intro: { ...aboutIntro, image: image(aboutIntro.imageId, aboutFallbackImages.intro, "The SlaviQ studio") },
+    values: aboutValues,
+    team: { ...aboutTeam, image: image(aboutTeam.imageId, aboutFallbackImages.team, "The SlaviQ team") },
+    timeline: aboutTimeline,
+    stats,
+  };
 }

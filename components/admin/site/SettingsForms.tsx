@@ -16,9 +16,9 @@ import { Button, Field, Panel, PanelHeader, inputClass, cx } from "@/components/
 import { Icon } from "@/components/admin/icons";
 import { FormStatus } from "@/components/admin/FormStatus";
 
-type Status = { kind: "saved" | "error"; text: string } | null;
+export type Status = { kind: "saved" | "error"; text: string } | null;
 
-function Section({ title, description, status, busy, dirty, children, onSubmit }: {
+export function Section({ title, description, status, busy, dirty, children, onSubmit }: {
   title: string;
   description: string;
   status: Status;
@@ -43,18 +43,18 @@ function Section({ title, description, status, busy, dirty, children, onSubmit }
   );
 }
 
-const RemoveBtn = ({ onClick, disabled, label }: { onClick: () => void; disabled?: boolean; label: string }) => (
+export const RemoveBtn = ({ onClick, disabled, label }: { onClick: () => void; disabled?: boolean; label: string }) => (
   <Button variant="ghost" size="sm" className="h-auto" onClick={onClick} disabled={disabled} aria-label={label}>
     <Icon name="trash" width={15} height={15} />
   </Button>
 );
-const AddBtn = ({ onClick, children }: { onClick: () => void; children: ReactNode }) => (
+export const AddBtn = ({ onClick, children }: { onClick: () => void; children: ReactNode }) => (
   <Button size="sm" variant="ghost" className="justify-self-start" onClick={onClick}>
     <Icon name="plus" width={14} height={14} /> {children}
   </Button>
 );
 
-async function persist<K extends keyof SiteSettings>(key: K, value: SiteSettings[K], setStatus: (s: Status) => void) {
+export async function persist<K extends keyof SiteSettings>(key: K, value: SiteSettings[K], setStatus: (s: Status) => void) {
   const res = await saveSetting(key, value);
   setStatus(res.ok ? { kind: "saved", text: "Saved" } : { kind: "error", text: res.error });
   return res.ok;

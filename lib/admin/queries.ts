@@ -3,6 +3,7 @@ import { and, asc, count, desc, eq, gte, ilike, inArray, or, sql, type SQL } fro
 import { db, schema } from "@/lib/db";
 import { IMAGE_SETTING_KEYS, settingImageIds, siteSettingSchemas, type SiteSettings } from "@/lib/validation/admin/site";
 import { aboutIntro, aboutPeople, aboutTeam, aboutTimeline, aboutValues } from "@/content/about";
+import { hireLinks } from "@/content/site";
 import type { LeadStatus } from "@/lib/validation/admin/lead";
 
 /*
@@ -152,6 +153,7 @@ const SETTING_FALLBACKS: SiteSettings = {
   clients: [],
   steps: [],
   contact: { email: "", location: "", socials: [] },
+  hireLinks,
   aboutIntro,
   aboutValues,
   aboutTeam,

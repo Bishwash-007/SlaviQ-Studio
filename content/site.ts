@@ -22,6 +22,12 @@ export const site = {
   ],
 } as const;
 
+// Floating buttons on the home page. Seed/fallback only: edited in the admin (Site copy).
+export const hireLinks = [
+  { label: "Hire us on Contra", href: "https://contra.com/slaviq_studio" },
+  { label: "Hire us on Fiverr", href: "https://www.fiverr.com/sellers/slaviqstudio" },
+];
+
 export const stats = [
   { value: 3.4, suffix: "×", decimals: 1, label: "Average revenue lift in year one" },
   { value: 62, suffix: "", decimals: 0, label: "Brands launched or relaunched" },

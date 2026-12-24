@@ -6,10 +6,11 @@ import { Preloader } from "@/components/motion/Preloader";
 import { Cursor } from "@/components/motion/Cursor";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
+import { HireButtons } from "@/components/layout/HireButtons";
 
 /** Marketing chrome: smooth scroll, nav, footer, cursor, preloader. Admin routes don't get it. */
 export default async function SiteLayout({ children }: LayoutProps<"/">) {
-  const { contact } = await getSiteSettings();
+  const { contact, hireLinks } = await getSiteSettings();
   const orgJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -31,6 +32,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
         <main id="main">{children}</main>
         <Footer />
       </SmoothScroll>
+      <HireButtons links={hireLinks} />
       <Cursor />
       <Preloader />
       <div className="grain" aria-hidden="true" />

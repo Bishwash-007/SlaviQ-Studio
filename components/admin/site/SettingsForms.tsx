@@ -8,6 +8,7 @@ import { saveSetting } from "@/app/admin/site/actions";
 import {
   clientsFormSchema,
   contactInfoSchema,
+  hireLinksFormSchema,
   statsFormSchema,
   stepsFormSchema,
   type SiteSettings,
@@ -195,6 +196,37 @@ export function ContactForm({ initial }: { initial: SiteSettings["contact"] }) {
       ))}
       {socials.fields.some((_, i) => e.socials?.[i]?.href) && <p className="text-[13px] text-red-300">Use full URLs that start with https://</p>}
       {socials.fields.length < 8 && <AddBtn onClick={() => socials.append({ label: "", href: "" })}>Add link</AddBtn>}
+    </Section>
+  );
+}
+
+export function HireLinksForm({ initial }: { initial: SiteSettings["hireLinks"] }) {
+  const [status, setStatus] = useState<Status>(null);
+  const { register, control, handleSubmit, reset, formState } = useForm({
+    resolver: zodResolver(hireLinksFormSchema),
+    defaultValues: { items: initial },
+  });
+  const items = useFieldArray({ control, name: "items" });
+  const e = formState.errors.items;
+  return (
+    <Section
+      title="Hire buttons"
+      description="Floating buttons in the corner of the home page. The first one is highlighted. Remove them all to hide them."
+      status={status}
+      busy={formState.isSubmitting}
+      dirty={formState.isDirty}
+      onSubmit={handleSubmit(async (v) => (await persist("hireLinks", v.items, setStatus)) && reset(v))}
+    >
+      {items.fields.map((f, i) => (
+        <div key={f.id} className="grid grid-cols-[180px_1fr_auto] gap-2">
+          <input aria-label={`Button ${i + 1} text`} placeholder="Hire us on Contra" className={inputClass} aria-invalid={!!e?.[i]?.label} {...register(`items.${i}.label`)} />
+          <input aria-label={`Button ${i + 1} URL`} placeholder="https://" className={inputClass} aria-invalid={!!e?.[i]?.href} {...register(`items.${i}.href`)} />
+          <RemoveBtn onClick={() => items.remove(i)} label={`Remove button ${i + 1}`} />
+        </div>
+      ))}
+      {items.fields.some((_, i) => e?.[i]?.href) && <p className="text-[13px] text-red-300">Use full URLs that start with https://</p>}
+      {items.fields.length === 0 && <p className="text-[13px] text-mute">No buttons, so nothing floats on the home page.</p>}
+      {items.fields.length < 4 && <AddBtn onClick={() => items.append({ label: "", href: "" })}>Add button</AddBtn>}
     </Section>
   );
 }

@@ -15,7 +15,7 @@ import { auth, takeMailFailure } from "@/lib/auth";
 import { mediaUrl, putObject } from "@/lib/storage";
 import { projects } from "@/content/work";
 import { services } from "@/content/services";
-import { clients, site, stats, steps } from "@/content/site";
+import { clients, hireLinks, site, stats, steps } from "@/content/site";
 import { aboutIntro, aboutPeople, aboutTeam, aboutTimeline, aboutValues } from "@/content/about";
 import type { SiteSettings } from "@/lib/validation/admin/site";
 
@@ -75,6 +75,7 @@ async function seedSettings() {
     clients: [...clients],
     steps: steps.map((s) => ({ ...s })),
     contact: { email: site.email, location: site.location, socials: site.socials.map((s) => ({ ...s })) },
+    hireLinks: hireLinks.map((l) => ({ ...l })),
     aboutIntro,
     aboutValues,
     aboutTeam,

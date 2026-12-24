@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { requireUser } from "@/lib/dal";
 import { getSettings } from "@/lib/admin/queries";
 import { PageHeader, Skeleton } from "@/components/admin/ui";
-import { ClientsForm, ContactForm, StatsForm, StepsForm } from "@/components/admin/site/SettingsForms";
+import { ClientsForm, ContactForm, HireLinksForm, StatsForm, StepsForm } from "@/components/admin/site/SettingsForms";
 
 export const metadata: Metadata = { title: "Site copy" };
 
@@ -24,6 +24,7 @@ async function Settings() {
   return (
     <div className="grid gap-3">
       <ContactForm initial={s.contact} />
+      <HireLinksForm initial={s.hireLinks} />
       <StatsForm initial={s.stats} />
       <StepsForm initial={s.steps} />
       <ClientsForm initial={s.clients} />

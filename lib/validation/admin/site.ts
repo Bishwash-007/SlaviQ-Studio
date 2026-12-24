@@ -29,6 +29,11 @@ export const contactInfoSchema = z.object({
     .max(8),
 });
 
+/** Floating "hire us" buttons on the home page (Contra, Fiverr, …). Empty hides them. */
+export const hireLinksSchema = z
+  .array(z.object({ label: text(40), href: z.url({ error: "Use a full URL (https://…)." }) }))
+  .max(4);
+
 /* ---------- About page ---------- */
 
 /** A media-library image, or null for the page's built-in photo. */
@@ -79,6 +84,7 @@ export const siteSettingSchemas = {
   clients: clientsSchema,
   steps: stepsSchema,
   contact: contactInfoSchema,
+  hireLinks: hireLinksSchema,
   aboutIntro: aboutIntroSchema,
   aboutValues: aboutValuesSchema,
   aboutTeam: aboutTeamSchema,
@@ -103,6 +109,7 @@ export type SiteSettings = { [K in SiteSettingKey]: z.infer<(typeof siteSettingS
 export const statsFormSchema = z.object({ items: statsSchema });
 export const clientsFormSchema = z.object({ items: z.array(z.object({ name: text(40) })).min(1).max(30) });
 export const stepsFormSchema = z.object({ items: stepsSchema });
+export const hireLinksFormSchema = z.object({ items: hireLinksSchema });
 export const aboutTeamFormSchema = aboutTeamSchema.extend({
   roles: z.array(z.object({ name: text(40) })).min(1).max(16),
 });

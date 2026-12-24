@@ -22,7 +22,9 @@ export async function saveProject(id: string | null, input: unknown): Promise<Ac
     where: id ? and(eq(project.slug, d.slug), ne(project.id, id)) : eq(project.slug, d.slug),
     columns: { id: true },
   });
-  if (clash) return { ok: false, error: "That URL is taken.", fieldErrors: { slug: ["Another project already uses this URL."] } };
+  if (clash) {
+    return { ok: false, error: "That page address is taken.", fieldErrors: { slug: ["Another project already uses this page address."] } };
+  }
 
   const wanted = [...new Set([d.coverMediaId, ...d.galleryMediaIds])];
   const found = await db.select({ id: schema.media.id }).from(schema.media).where(inArray(schema.media.id, wanted));
@@ -30,7 +32,7 @@ export async function saveProject(id: string | null, input: unknown): Promise<Ac
     return { ok: false, error: "An image was deleted. Choose it again.", fieldErrors: { coverMediaId: ["Choose the cover again."] } };
   }
 
-  const values = { ...d, approach: approach.map((a) => a.text) };
+  const values = { ...d, externalUrl: d.externalUrl || null, approach: approach.map((a) => a.text) };
   let savedId = id;
   if (id) {
     const res = await db.update(project).set(values).where(eq(project.id, id)).returning({ id: project.id });

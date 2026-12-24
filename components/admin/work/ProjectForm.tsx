@@ -7,11 +7,14 @@ import { useState, useTransition } from "react";
 import { useFieldArray, useForm, useWatch, type FieldPath } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { deleteProject, saveProject } from "@/app/admin/work/actions";
-import { PROJECT_SERVICES, projectSchema, slugify, type ProjectInput } from "@/lib/validation/admin/project";
+import { PROJECT_SERVICES, normalizeUrl, projectSchema, slugify, toSlug, type ProjectInput } from "@/lib/validation/admin/project";
+import { site } from "@/content/site";
 import { Button, Field, Panel, PanelHeader, buttonClass, cx, inputClass } from "@/components/admin/ui";
 import { Icon } from "@/components/admin/icons";
 import { FormStatus } from "@/components/admin/FormStatus";
 import { MediaPicker, type PickerMedia } from "@/components/admin/media/MediaPicker";
+
+const siteHost = new URL(site.url).host;
 
 export function ProjectForm({
   id,
@@ -44,6 +47,13 @@ export function ProjectForm({
   const results = useFieldArray({ control, name: "results" });
   const [coverId, galleryIds, slug] = useWatch({ control, name: ["coverMediaId", "galleryMediaIds", "slug"] });
   const byId = new Map(media.map((m) => [m.id, m]));
+
+  /** Until the editor sets it by hand: page address from the client name, or the headline if that gives nothing. */
+  const autoSlug = () => {
+    if (slugTouched) return;
+    const [client, title] = form.getValues(["client", "title"]);
+    setValue("slug", slugify(client) || slugify(title), { shouldDirty: true });
+  };
 
   const onSubmit = handleSubmit(async (values) => {
     setStatus(null);
@@ -78,23 +88,61 @@ export function ProjectForm({
                 id="client"
                 className={inputClass}
                 aria-invalid={!!errors.client}
-                {...register("client", {
-                  onChange: (e) => !slugTouched && setValue("slug", slugify(e.target.value), { shouldDirty: true }),
-                })}
+                {...register("client", { onChange: () => autoSlug() })}
               />
             </Field>
             <Field label="Year" htmlFor="year" error={err("year")}>
               <input id="year" inputMode="numeric" maxLength={4} className={inputClass} aria-invalid={!!errors.year} {...register("year")} />
             </Field>
             <Field label="Headline" htmlFor="title" error={err("title")} className="sm:col-span-2">
-              <input id="title" className={inputClass} aria-invalid={!!errors.title} {...register("title")} />
+              <input id="title" className={inputClass} aria-invalid={!!errors.title} {...register("title", { onChange: () => autoSlug() })} />
             </Field>
-            <Field label="URL" htmlFor="slug" error={err("slug")} hint={`slaviq.studio/work/${slug || "…"}`} className="sm:col-span-2">
+            <Field
+              label="Page address"
+              htmlFor="slug"
+              error={err("slug")}
+              hint={`${siteHost}/work/${slug || "…"} · filled in from the client name; letters, numbers and dashes`}
+              className="sm:col-span-2"
+            >
               <input
                 id="slug"
+                placeholder="northwind-coffee"
+                autoCapitalize="none"
+                spellCheck={false}
                 className={inputClass}
                 aria-invalid={!!errors.slug}
-                {...register("slug", { onChange: () => setSlugTouched(true) })}
+                {...register("slug", {
+                  onChange: () => setSlugTouched(true),
+                  // Clean up pasted links and spaces once the editor leaves the field.
+                  onBlur: (e) => {
+                    const clean = toSlug(e.target.value);
+                    if (clean !== e.target.value) setValue("slug", clean, { shouldDirty: true, shouldValidate: true });
+                  },
+                })}
+              />
+            </Field>
+            <Field
+              label="External link (optional)"
+              htmlFor="externalUrl"
+              error={err("externalUrl")}
+              hint="The live site, a Behance or Dribbble post… Shown as a “Visit” link on the case study."
+              className="sm:col-span-2"
+            >
+              <input
+                id="externalUrl"
+                type="url"
+                inputMode="url"
+                placeholder="https://"
+                autoCapitalize="none"
+                spellCheck={false}
+                className={inputClass}
+                aria-invalid={!!errors.externalUrl}
+                {...register("externalUrl", {
+                  onBlur: (e) => {
+                    const clean = normalizeUrl(e.target.value);
+                    if (clean !== e.target.value) setValue("externalUrl", clean, { shouldDirty: true, shouldValidate: true });
+                  },
+                })}
               />
             </Field>
             <Field label="Summary" htmlFor="summary" error={err("summary")} hint="One line shown on the work grid." className="sm:col-span-2">

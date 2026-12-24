@@ -187,6 +187,8 @@ export const project = pgTable(
     results: jsonb().$type<ProjectResult[]>().notNull().default([]),
     coverMediaId: uuid().references(() => media.id, { onDelete: "restrict" }),
     galleryMediaIds: uuid().array().notNull().default([]),
+    /** Optional outside link: the live site, a Behance/Dribbble post, … */
+    externalUrl: text(),
     published: boolean().notNull().default(false),
     sortOrder: integer().notNull().default(0),
     createdAt: timestamp({ withTimezone: true }).defaultNow().notNull(),

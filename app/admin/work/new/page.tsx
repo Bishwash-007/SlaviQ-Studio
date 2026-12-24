@@ -38,6 +38,7 @@ async function NewProject() {
         approach: [{ text: "" }],
         results: [{ value: "", label: "" }],
         coverMediaId: "",
+        externalUrl: "",
         galleryMediaIds: [],
         published: false,
       }}

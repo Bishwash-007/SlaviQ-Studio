@@ -27,6 +27,8 @@ export type Project = {
   image: string;
   imageAlt: string;
   gallery: PublicImage[];
+  /** Optional outside link (live site, Behance, …). */
+  link: string | null;
 };
 
 export type Service = { slug: string; title: string; short: string; body: string; deliverables: string[] };
@@ -66,6 +68,7 @@ export async function getProjects(): Promise<Project[]> {
     results: p.results,
     image: cover?.url ?? "/work/northwind.jpg",
     imageAlt: cover?.alt || `${p.client}: ${p.title}`,
+    link: p.externalUrl,
     gallery: p.galleryMediaIds.flatMap((id) => {
       const g = byId.get(id);
       return g ? [{ url: g.url, alt: g.alt, width: g.width, height: g.height }] : [];

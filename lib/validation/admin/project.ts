@@ -4,11 +4,26 @@ export const PROJECT_SERVICES = ["Social Media Design", "Branding", "Web Design"
 
 const text = (max: number, msg = "Required.") => z.string().trim().min(1, { error: msg }).max(max);
 
+/** Adds https:// when someone types "behance.net/…". Empty stays empty. */
+export const normalizeUrl = (v: string) => {
+  const t = v.trim();
+  return t && !/^[a-z][a-z0-9+.-]*:/i.test(t) ? `https://${t}` : t;
+};
+
+const isWebUrl = (v: string) => {
+  try {
+    const u = new URL(v);
+    return (u.protocol === "https:" || u.protocol === "http:") && u.hostname.includes(".");
+  } catch {
+    return false;
+  }
+};
+
 export const projectSchema = z.object({
   slug: z
     .string()
     .trim()
-    .min(2)
+    .min(2, { error: "Use at least 2 letters or numbers, e.g. northwind-coffee." })
     .max(60)
     .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, { error: "Lowercase letters, numbers and dashes only." }),
   client: text(80),
@@ -24,10 +39,26 @@ export const projectSchema = z.object({
     .max(4),
   coverMediaId: z.uuid({ error: "Choose a cover image." }),
   galleryMediaIds: z.array(z.uuid()).max(12),
+  /** "" = no link. */
+  externalUrl: z
+    .string()
+    .trim()
+    .max(500)
+    .transform(normalizeUrl)
+    .refine((v) => v === "" || isWebUrl(v), { error: "That doesn't look like a web address, e.g. behance.net/gallery/…" }),
   published: z.boolean(),
 });
 
 export type ProjectInput = z.infer<typeof projectSchema>;
+
+/**
+ * Turns whatever was typed or pasted into a page address: a full link keeps only
+ * its last part (https://…/work/my-project → my-project), then it's slugified.
+ */
+export const toSlug = (input: string) => {
+  const last = input.trim().split(/[?#]/)[0]!.split("/").filter(Boolean).pop() ?? "";
+  return slugify(last);
+};
 
 export const slugify = (s: string) =>
   s

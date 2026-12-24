@@ -55,6 +55,23 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
         <SplitReveal as="h1" intro className="display max-w-[16ch] text-huge">
           {project.title}
         </SplitReveal>
+        {project.link && (
+          <Reveal intro delay={0.4} y={12} className="mt-10">
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="Visit"
+              className="group inline-flex items-center gap-3 text-lead underline decoration-line underline-offset-8 transition-colors hover:decoration-signal"
+            >
+              Visit {linkHost(project.link)}
+              <span aria-hidden="true" className="transition-transform duration-500 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                ↗
+              </span>
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          </Reveal>
+        )}
       </header>
 
       <Parallax className="relative mx-gutter aspect-[16/9] overflow-hidden rounded-2xl bg-ink-3">
@@ -118,4 +135,13 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
       </Link>
     </article>
   );
+}
+
+/** "behance.net" from "https://www.behance.net/gallery/…". */
+function linkHost(url: string) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return "the project";
+  }
 }

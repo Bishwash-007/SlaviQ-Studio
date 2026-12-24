@@ -43,6 +43,7 @@ async function EditProject({ params }: Pick<PageProps<"/admin/work/[id]">, "para
           approach: p.approach.map((text) => ({ text })),
           results: p.results,
           coverMediaId: p.coverMediaId ?? "",
+          externalUrl: p.externalUrl ?? "",
           galleryMediaIds: p.galleryMediaIds,
           published: p.published,
         }}

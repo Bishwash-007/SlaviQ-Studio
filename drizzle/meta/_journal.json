@@ -15,6 +15,13 @@
       "when": 1797422157605,
       "tag": "0001_rate_limit",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798106724909,
+      "tag": "0002_worried_metal_master",
+      "breakpoints": true
     }
   ]
 }

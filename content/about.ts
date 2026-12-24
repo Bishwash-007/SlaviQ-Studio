@@ -37,6 +37,17 @@ export const aboutTimeline = {
   ],
 };
 
+// Empty on purpose: the "Meet the team" section stays hidden until people are added in the admin.
+export const aboutPeople: {
+  label: string;
+  heading: string;
+  members: { name: string; role: string; bio: string; imageId: string | null }[];
+} = {
+  label: "The people behind the work",
+  heading: "Meet the team",
+  members: [],
+};
+
 /** Shown when no image has been chosen in the admin. */
 export const aboutFallbackImages = {
   intro: { url: "/about/studio.jpg", alt: "The SlaviQ studio desk" },

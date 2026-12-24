@@ -6,6 +6,7 @@ import { useFieldArray, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   aboutIntroSchema,
+  aboutPeopleSchema,
   aboutTeamFormSchema,
   aboutTimelineSchema,
   aboutValuesSchema,
@@ -17,8 +18,9 @@ import { AddBtn, RemoveBtn, Section, persist, type Status } from "@/components/a
 import type { AboutImage } from "@/lib/content";
 
 /**
- * Image chooser for a setting's imageId. null = the page's built-in photo,
- * which is shown as the preview so editors see what's live.
+ * Image chooser for a setting's imageId. null = the page's built-in photo
+ * (shown as the preview so editors see what's live), or no photo at all when
+ * there is no fallback.
  */
 function ImageChoice({
   label,
@@ -32,7 +34,7 @@ function ImageChoice({
   value: string | null;
   onChange: (id: string | null) => void;
   media: PickerMedia[];
-  fallback: AboutImage;
+  fallback?: AboutImage;
   aspect: string;
 }) {
   const [open, setOpen] = useState(false);
@@ -48,7 +50,11 @@ function ImageChoice({
           onClick={() => setOpen(true)}
           className={`relative w-56 overflow-hidden rounded-md border border-line bg-ink-3 hover:border-mute/60 ${aspect}`}
         >
-          <Image src={shown.url} alt={shown.alt} fill sizes="224px" className="object-cover" />
+          {shown ? (
+            <Image src={shown.url} alt={shown.alt} fill sizes="224px" className="object-cover" />
+          ) : (
+            <span className="grid h-full place-items-center text-[13px] text-mute">No photo</span>
+          )}
         </button>
         <div className="grid gap-1.5">
           <Button size="sm" onClick={() => setOpen(true)}>
@@ -56,12 +62,14 @@ function ImageChoice({
           </Button>
           {value && (
             <Button size="sm" variant="ghost" onClick={() => onChange(null)}>
-              Use the default photo
+              {fallback ? "Use the default photo" : "Remove photo"}
             </Button>
           )}
         </div>
       </div>
-      {!chosen && <p className="text-[12px] text-mute">Showing the built-in photo.</p>}
+      {!chosen && (
+        <p className="text-[12px] text-mute">{fallback ? "Showing the built-in photo." : "Their initials are shown instead."}</p>
+      )}
       <MediaPicker
         open={open}
         onClose={() => setOpen(false)}
@@ -233,6 +241,76 @@ export function TimelineForm({ initial }: { initial: SiteSettings["aboutTimeline
         </div>
       ))}
       {items.fields.length < 10 && <AddBtn onClick={() => items.append({ year: "", title: "", body: "" })}>Add card</AddBtn>}
+    </Section>
+  );
+}
+
+export function PeopleForm({ initial, media }: { initial: SiteSettings["aboutPeople"]; media: PickerMedia[] }) {
+  const [status, setStatus] = useState<Status>(null);
+  const { register, control, handleSubmit, reset, setValue, formState } = useForm({
+    resolver: zodResolver(aboutPeopleSchema),
+    defaultValues: initial,
+  });
+  const members = useFieldArray({ control, name: "members" });
+  const photos = useWatch({ control, name: "members" });
+  const e = formState.errors;
+  return (
+    <Section
+      title="Meet the team"
+      description="The people grid, shown under the skills. It stays hidden until you add someone."
+      status={status}
+      busy={formState.isSubmitting}
+      dirty={formState.isDirty}
+      onSubmit={handleSubmit(async (v) => (await persist("aboutPeople", v, setStatus)) && reset(v))}
+    >
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label="Heading" htmlFor="p-heading" error={e.heading?.message}>
+          <input id="p-heading" className={inputClass} aria-invalid={!!e.heading} {...register("heading")} />
+        </Field>
+        <Field label="Section label" htmlFor="p-label" error={e.label?.message}>
+          <input id="p-label" className={inputClass} aria-invalid={!!e.label} {...register("label")} />
+        </Field>
+      </div>
+      {members.fields.map((f, i) => {
+        const me = e.members?.[i];
+        return (
+          <div key={f.id} className="grid gap-4 rounded-md border border-line p-4 md:grid-cols-[1fr_auto]">
+            <div className="grid gap-3">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Field label="Name" htmlFor={`p-${i}-name`} error={me?.name?.message}>
+                  <input id={`p-${i}-name`} className={inputClass} aria-invalid={!!me?.name} {...register(`members.${i}.name`)} />
+                </Field>
+                <Field label="Role" htmlFor={`p-${i}-role`} error={me?.role?.message}>
+                  <input id={`p-${i}-role`} placeholder="Art director" className={inputClass} aria-invalid={!!me?.role} {...register(`members.${i}.role`)} />
+                </Field>
+              </div>
+              <Field label="Short bio (optional)" htmlFor={`p-${i}-bio`} error={me?.bio?.message}>
+                <textarea id={`p-${i}-bio`} rows={2} className={inputClass} aria-invalid={!!me?.bio} {...register(`members.${i}.bio`)} />
+              </Field>
+              <ImageChoice
+                label="Photo"
+                value={photos?.[i]?.imageId ?? null}
+                onChange={(id) => setValue(`members.${i}.imageId`, id, { shouldDirty: true })}
+                media={media}
+                aspect="aspect-[4/5]"
+              />
+            </div>
+            <div className="flex gap-1 md:flex-col">
+              <Button size="sm" variant="ghost" className="h-auto" disabled={i === 0} onClick={() => members.move(i, i - 1)} aria-label={`Move ${i + 1} up`}>
+                ↑
+              </Button>
+              <Button size="sm" variant="ghost" className="h-auto" disabled={i === members.fields.length - 1} onClick={() => members.move(i, i + 1)} aria-label={`Move ${i + 1} down`}>
+                ↓
+              </Button>
+              <RemoveBtn onClick={() => members.remove(i)} label={`Remove person ${i + 1}`} />
+            </div>
+          </div>
+        );
+      })}
+      {members.fields.length === 0 && <p className="text-[13px] text-mute">No one added yet, so the section is hidden on the site.</p>}
+      {members.fields.length < 24 && (
+        <AddBtn onClick={() => members.append({ name: "", role: "", bio: "", imageId: null })}>Add person</AddBtn>
+      )}
     </Section>
   );
 }

@@ -58,6 +58,21 @@ export const aboutTimelineSchema = z.object({
   items: z.array(z.object({ year: text(20), title: text(60), body: text(240) })).min(1).max(10),
 });
 
+export const aboutPeopleSchema = z.object({
+  label: text(40),
+  heading: text(60),
+  members: z
+    .array(
+      z.object({
+        name: text(60, "Add a name."),
+        role: text(60, "Add a role."),
+        bio: z.string().trim().max(240),
+        imageId,
+      }),
+    )
+    .max(24),
+});
+
 /** Every site_setting row: key → schema of its jsonb value. */
 export const siteSettingSchemas = {
   stats: statsSchema,
@@ -68,10 +83,18 @@ export const siteSettingSchemas = {
   aboutValues: aboutValuesSchema,
   aboutTeam: aboutTeamSchema,
   aboutTimeline: aboutTimelineSchema,
+  aboutPeople: aboutPeopleSchema,
 } as const;
 
 /** Setting keys whose value may point at a media-library image. */
-export const IMAGE_SETTING_KEYS = ["aboutIntro", "aboutTeam"] as const;
+export const IMAGE_SETTING_KEYS = ["aboutIntro", "aboutTeam", "aboutPeople"] as const;
+
+/** Every media id a setting value points at (its own imageId and its members'). */
+export function settingImageIds(value: unknown): string[] {
+  const v = value as { imageId?: unknown; members?: { imageId?: unknown }[] } | null;
+  const ids = [v?.imageId, ...(Array.isArray(v?.members) ? v.members.map((m) => m?.imageId) : [])];
+  return ids.filter((id): id is string => typeof id === "string");
+}
 
 export type SiteSettingKey = keyof typeof siteSettingSchemas;
 export type SiteSettings = { [K in SiteSettingKey]: z.infer<(typeof siteSettingSchemas)[K]> };

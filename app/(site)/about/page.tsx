@@ -5,6 +5,7 @@ import { SplitReveal } from "@/components/motion/SplitReveal";
 import { Reveal } from "@/components/motion/Reveal";
 import { Parallax } from "@/components/motion/Parallax";
 import { Timeline } from "@/components/about/Timeline";
+import { People } from "@/components/about/People";
 import { Results } from "@/components/home/Results";
 import { getAbout } from "@/lib/content";
 
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AboutPage() {
-  const { intro, values, team, timeline, stats } = await getAbout();
+  const { intro, values, team, people, timeline, stats } = await getAbout();
   return (
     <>
       <PageHeader title={intro.title} intro={intro.intro} />
@@ -54,6 +55,7 @@ export default async function AboutPage() {
         </Parallax>
       </section>
 
+      <People {...people} />
       <Timeline {...timeline} />
       <Results stats={stats} />
     </>

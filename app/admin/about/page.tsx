@@ -5,7 +5,7 @@ import { requireUser } from "@/lib/dal";
 import { getSettings, listMedia } from "@/lib/admin/queries";
 import { PageHeader, Skeleton, buttonClass } from "@/components/admin/ui";
 import { Icon } from "@/components/admin/icons";
-import { IntroForm, TeamForm, TimelineForm, ValuesForm } from "@/components/admin/about/AboutForms";
+import { IntroForm, PeopleForm, TeamForm, TimelineForm, ValuesForm } from "@/components/admin/about/AboutForms";
 import { aboutFallbackImages } from "@/content/about";
 
 export const metadata: Metadata = { title: "About page" };
@@ -38,6 +38,7 @@ async function AboutSettings() {
       <IntroForm initial={s.aboutIntro} media={picker} fallback={aboutFallbackImages.intro} />
       <ValuesForm initial={s.aboutValues} />
       <TeamForm initial={s.aboutTeam} media={picker} fallback={aboutFallbackImages.team} />
+      <PeopleForm initial={s.aboutPeople} media={picker} />
       <TimelineForm initial={s.aboutTimeline} />
     </div>
   );

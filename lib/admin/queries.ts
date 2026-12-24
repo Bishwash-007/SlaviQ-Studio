@@ -1,8 +1,8 @@
 import "server-only";
 import { and, asc, count, desc, eq, gte, ilike, inArray, or, sql, type SQL } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
-import { IMAGE_SETTING_KEYS, siteSettingSchemas, type SiteSettings } from "@/lib/validation/admin/site";
-import { aboutIntro, aboutTeam, aboutTimeline, aboutValues } from "@/content/about";
+import { IMAGE_SETTING_KEYS, settingImageIds, siteSettingSchemas, type SiteSettings } from "@/lib/validation/admin/site";
+import { aboutIntro, aboutPeople, aboutTeam, aboutTimeline, aboutValues } from "@/content/about";
 import type { LeadStatus } from "@/lib/validation/admin/lead";
 
 /*
@@ -156,6 +156,7 @@ const SETTING_FALLBACKS: SiteSettings = {
   aboutValues,
   aboutTeam,
   aboutTimeline,
+  aboutPeople,
 };
 
 export async function getSettings(): Promise<SiteSettings> {
@@ -176,10 +177,7 @@ export async function settingImageUsage(): Promise<Map<string, string>> {
     .from(siteSetting)
     .where(inArray(siteSetting.key, [...IMAGE_SETTING_KEYS]));
   const used = new Map<string, string>();
-  for (const r of rows) {
-    const id = (r.value as { imageId?: unknown } | null)?.imageId;
-    if (typeof id === "string") used.set(id, "About page");
-  }
+  for (const r of rows) for (const id of settingImageIds(r.value)) used.set(id, "About page");
   return used;
 }
 

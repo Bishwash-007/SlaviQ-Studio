@@ -3,7 +3,7 @@ import { asc, eq, inArray } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
 import { db, schema } from "@/lib/db";
 import { getSettings as readSettings } from "@/lib/admin/queries";
-import type { SiteSettings } from "@/lib/validation/admin/site";
+import { settingImageIds, type SiteSettings } from "@/lib/validation/admin/site";
 import { aboutFallbackImages } from "@/content/about";
 
 /*
@@ -102,8 +102,8 @@ export async function getAbout() {
   "use cache";
   cacheTag("site");
   cacheLife("max");
-  const { aboutIntro, aboutValues, aboutTeam, aboutTimeline, stats } = await readSettings();
-  const ids = [aboutIntro.imageId, aboutTeam.imageId].filter((id): id is string => !!id);
+  const { aboutIntro, aboutValues, aboutTeam, aboutTimeline, aboutPeople, stats } = await readSettings();
+  const ids = [...new Set([aboutIntro, aboutTeam, aboutPeople].flatMap(settingImageIds))];
   const rows = ids.length
     ? await db.select({ id: media.id, url: media.url, alt: media.alt }).from(media).where(inArray(media.id, ids))
     : [];
@@ -117,6 +117,13 @@ export async function getAbout() {
     values: aboutValues,
     team: { ...aboutTeam, image: image(aboutTeam.imageId, aboutFallbackImages.team, "The SlaviQ team") },
     timeline: aboutTimeline,
+    people: {
+      ...aboutPeople,
+      members: aboutPeople.members.map(({ imageId, ...m }) => {
+        const img = imageId ? byId.get(imageId) : undefined;
+        return { ...m, image: img ? { url: img.url, alt: img.alt || m.name } : null };
+      }),
+    },
     stats,
   };
 }

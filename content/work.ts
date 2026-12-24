@@ -19,7 +19,7 @@ export const projects: Project[] = [
     client: "Northwind Coffee",
     title: "From corner café to national roaster",
     year: "2026",
-    services: ["Brand Identity", "Web Design"],
+    services: ["Branding", "Web Design"],
     image: "/work/northwind.jpg",
     summary: "A rebrand and online store that took a single café into 140 stockists.",
     challenge:
@@ -40,7 +40,7 @@ export const projects: Project[] = [
     client: "Halden & Co",
     title: "A law firm people actually remember",
     year: "2026",
-    services: ["Brand Identity", "Graphic Design"],
+    services: ["Branding", "Graphics Design"],
     image: "/work/halden.jpg",
     summary: "Repositioning a 40-year-old practice for founders, not just corporates.",
     challenge:
@@ -82,7 +82,7 @@ export const projects: Project[] = [
     client: "Verde Labs",
     title: "Making climate tech make sense",
     year: "2025",
-    services: ["Brand Identity", "Social Media Design"],
+    services: ["Branding", "Social Media Design"],
     image: "/work/verde.jpg",
     summary: "Brand and content engine for a carbon-measurement start-up.",
     challenge:
@@ -103,7 +103,7 @@ export const projects: Project[] = [
     client: "Atlas Freight",
     title: "Logistics with a personality",
     year: "2024",
-    services: ["Brand Identity", "Web Design"],
+    services: ["Branding", "Web Design"],
     image: "/work/atlas.jpg",
     summary: "A rebrand and quoting tool that moved sales from phone to web.",
     challenge:
@@ -124,7 +124,7 @@ export const projects: Project[] = [
     client: "Lumen",
     title: "A lighting brand built for Instagram and showrooms",
     year: "2024",
-    services: ["Social Media Design", "Brand Identity"],
+    services: ["Social Media Design", "Branding"],
     image: "/work/lumen.jpg",
     summary: "Content and paid social that turned a design studio into a DTC brand.",
     challenge:

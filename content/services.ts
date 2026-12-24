@@ -10,14 +10,14 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "brand-identity",
-    title: "Brand Identity",
+    title: "Branding",
     short: "Logos, brand systems & visual direction.",
     body: "The foundation everything else is built on. We shape how your brand looks, feels and shows up, then turn it into a system that stays consistent wherever it lives.",
     deliverables: ["Logo design", "Brand systems", "Visual direction", "Typography & colour", "Brand guidelines"],
   },
   {
     slug: "graphic-design",
-    title: "Graphic Design",
+    title: "Graphics Design",
     short: "Marketing materials, print & digital creatives.",
     body: "Everything your brand puts into the world, designed with the same care as the logo. From a business card to a billboard, it should all feel unmistakably yours.",
     deliverables: ["Marketing materials", "Print design", "Digital creatives", "Presentations", "Posters & flyers"],

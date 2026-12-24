@@ -114,11 +114,13 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
         ))}
       </div>
 
-      <ul ref={grid} className="grid gap-x-6 gap-y-16 md:grid-cols-2">
+      <ul ref={grid} className="grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
         {projects.map((p) => {
           const i = shownIndex.get(p.slug);
-          // Stagger the right-hand column based on position among *visible* cards.
-          const offset = i !== undefined && i % 2 === 1 ? "md:mt-[18vh]" : "";
+          // Stagger based on position among *visible* cards: the right-hand column
+          // with two per row, the middle one with three.
+          const offset =
+            i === undefined ? "" : `${i % 2 === 1 ? "md:max-lg:mt-[18vh]" : ""} ${i % 3 === 1 ? "lg:mt-[12vh]" : ""}`;
           return (
             <li
               key={p.slug}
@@ -131,13 +133,13 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
                     src={p.image}
                     alt={`${p.client} project`}
                     fill
-                    sizes="(min-width: 768px) 50vw, 100vw"
+                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                     className="object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.04]"
                   />
                 </div>
                 <div className="mt-5 flex items-start justify-between gap-6">
                   <div>
-                    <h2 className="display text-big">{p.client}</h2>
+                    <h2 className="display text-big lg:text-[clamp(1.75rem,2.5vw,2.75rem)]">{p.client}</h2>
                     <p className="mt-2 text-bone/70">{p.title}</p>
                   </div>
                   <span className="eyebrow shrink-0 pt-2 text-mute">{p.year}</span>
